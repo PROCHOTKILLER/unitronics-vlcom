@@ -2,7 +2,7 @@
 
   <!-- Shared settings for all projects in the solution. The version is bumped only here. -->
   <PropertyGroup>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-beta.1</Version>
     <Product>vlcom</Product>
     <Company>wiking.tech</Company>
     <LangVersion>latest</LangVersion>

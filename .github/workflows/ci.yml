@@ -27,14 +27,15 @@ jobs:
           cache: true
           cache-dependency-path: "**/*.csproj"
 
+      # The solution file name differs between branches (test/main), so the single .slnx in the root is picked up implicitly.
       - name: Restore
-        run: dotnet restore "Unitronics PCOM CLI Test.slnx"
+        run: dotnet restore
 
       - name: Build
-        run: dotnet build "Unitronics PCOM CLI Test.slnx" --no-restore -c Release
+        run: dotnet build --no-restore -c Release
 
       - name: Test
-        run: dotnet test "Unitronics PCOM CLI Test.slnx" --no-build -c Release
+        run: dotnet test --no-build -c Release
 
   test-package:
     if: github.event_name == 'push' && github.ref == 'refs/heads/test'
@@ -62,6 +63,10 @@ jobs:
           if ($json.tool -ne 'vlcom') { throw "Nieoczekiwane tool: $($json.tool)" }
           if ($json.version -ne $expected) { throw "Wersja $($json.version) rozni sie od $expected" }
           Write-Host "vlcom $($json.version): OK"
+
+      - name: Stamp build
+        shell: pwsh
+        run: Set-Content -Path 'publish/vlcom-win-x64-portable/BUILD.txt' -Value "test-$($env:GITHUB_SHA.Substring(0,7))-run-$($env:GITHUB_RUN_NUMBER)" -Encoding ascii
 
       - name: Package
         shell: pwsh

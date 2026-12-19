@@ -2,7 +2,7 @@
 
 `vlcom` to narzędzie wiersza poleceń (.NET 10, C#) do komunikacji PCOM ze sterownikami Unitronics Vision i Samba. Jest przeznaczone zarówno dla ludzi, jak i dla agentów AI: każde polecenie ma stabilną kopertę JSON (`--json`), stałe kody problemów i stałe kody wyjścia.
 
-> Status: **etap E0 (wersja 0.1.0-alpha.1)** - szkielet i odczyt. Zapis, sterowanie (RUN/STOP/RESET/INIT), Data Tables i karta SD są zaplanowane na kolejne etapy i nie są jeszcze dostępne.
+> Status: **etap E0 (wersja 0.1.0-beta.1)** - szkielet i odczyt. Zapis, sterowanie (RUN/STOP/RESET/INIT), Data Tables i karta SD są zaplanowane na kolejne etapy i nie są jeszcze dostępne.
 
 ## Etap E0: polecenia
 
@@ -79,9 +79,11 @@ Narzędzie nie przechowuje haseł ani tokenów. Nie wpisuj adresów produkcyjnyc
 
 ## Budowanie i testy
 
+Polecenia uruchamiaj w katalogu głównym repozytorium (jedyny plik `.slnx` jest wybierany automatycznie).
+
 ```powershell
-dotnet build "Unitronics PCOM CLI Test.slnx" -c Release
-dotnet test "Unitronics PCOM CLI Test.slnx" -c Release
+dotnet build -c Release
+dotnet test -c Release
 dotnet publish src/Vlcom.Cli/Vlcom.Cli.csproj -p:PublishProfile=Portable-win-x64
 ```
 
