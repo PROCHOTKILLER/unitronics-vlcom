@@ -16,7 +16,11 @@ public sealed class OperandAddressException : Exception
     }
 
     /// <summary>Issue code in the result envelope.</summary>
-    public string Code => ToolIssueCodes.AddressInvalid;
+    /// <remarks>
+    /// [INTENT AND RATIONALE] Instance property (not static) so callers handle it like <c>Code</c> on the other vlcom exceptions;
+    /// an initialized auto-property also satisfies CA1822.
+    /// </remarks>
+    public string Code { get; } = ToolIssueCodes.AddressInvalid;
 }
 
 /// <summary>Operand address grammar.</summary>
