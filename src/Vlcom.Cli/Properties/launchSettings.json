@@ -1,0 +1,16 @@
+{
+  "profiles": {
+    "capabilities": {
+      "commandName": "Project",
+      "commandLineArgs": "capabilities"
+    },
+    "id sim": {
+      "commandName": "Project",
+      "commandLineArgs": "id --target sim --trace"
+    },
+    "read sim": {
+      "commandName": "Project",
+      "commandLineArgs": "read MI10:5 MB0..15 MF2 --target sim"
+    }
+  }
+}

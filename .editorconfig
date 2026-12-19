@@ -1,0 +1,18 @@
+root = true
+
+# Code analysis rules (AnalysisLevel latest-recommended in Directory.Build.props).
+# Every suppression states its reason; other warnings are fixed in code,
+# because the build treats warnings as errors (TreatWarningsAsErrors).
+
+[*.cs]
+# CA1720: identifiers mirror protocol data type names and JSON contract fields (--json, vlcom capabilities).
+# Renaming them would break output compatibility.
+dotnet_diagnostic.CA1720.severity = none
+
+[tests/**.cs]
+# CA1707: xUnit test names follow the Method_Condition_Result convention.
+dotnet_diagnostic.CA1707.severity = none
+# CA1861: constant arrays in assertions and test data; the rule targets hot-path performance, not tests.
+dotnet_diagnostic.CA1861.severity = none
+# CA2007: the xUnit analyzer (xUnit1030) forbids ConfigureAwait(false) in test methods.
+dotnet_diagnostic.CA2007.severity = none

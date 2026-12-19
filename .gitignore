@@ -1,0 +1,16 @@
+# Visual Studio / build
+.vs/
+bin/
+obj/
+*.user
+*.suo
+TestResults/
+publish/
+dist/
+
+# Local site configuration (addresses, target names, write permissions) - never commit to the repository
+appsettings.Local.json
+
+# Audit log of write and control operations (JSONL)
+*.jsonl
+*.log

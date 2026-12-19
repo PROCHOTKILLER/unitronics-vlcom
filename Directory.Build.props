@@ -1,0 +1,28 @@
+<Project>
+
+  <!-- Shared settings for all projects in the solution. The version is bumped only here. -->
+  <PropertyGroup>
+    <Version>0.1.0-alpha.1</Version>
+    <Product>vlcom</Product>
+    <Company>wiking.tech</Company>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- All projects target net10.0 AnyCPU (no Jet and no Windows dependency). -->
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Compiler and code analysis warnings are errors; deliberate rule suppressions, with reasons, live in .editorconfig.
+         The NuGet package vulnerability audit (NU1901-NU1904) stays a warning so that a new entry in the vulnerability
+         database does not block the build without a code change; each such warning requires action (package update). -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+  </PropertyGroup>
+
+  <!-- Release: source paths in the PDB and in vlcom.exe start with /_/ instead of the build machine's directory,
+       so the public package does not reveal user directory names. Debug stays unmapped (convenient debugging in VS). -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+  </PropertyGroup>
+
+</Project>

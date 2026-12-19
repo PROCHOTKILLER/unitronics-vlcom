@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main, test]
+  pull_request:
+    branches: [main, test]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: "10.0.x"
+          cache: true
+          cache-dependency-path: "**/*.csproj"
+
+      - name: Restore
+        run: dotnet restore "Unitronics PCOM CLI Test.slnx"
+
+      - name: Build
+        run: dotnet build "Unitronics PCOM CLI Test.slnx" --no-restore -c Release
+
+      - name: Test
+        run: dotnet test "Unitronics PCOM CLI Test.slnx" --no-build -c Release
+
+  test-package:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/test'
+    needs: build-and-test
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Publish (Portable-win-x64 profile)
+        shell: pwsh
+        run: dotnet publish src/Vlcom.Cli/Vlcom.Cli.csproj -p:PublishProfile=Portable-win-x64
+
+      - name: Smoke test (capabilities, version matches Directory.Build.props)
+        shell: pwsh
+        run: |
+          $expected = ([xml](Get-Content Directory.Build.props)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          $exe = Join-Path (Get-Location) 'publish/vlcom-win-x64-portable/vlcom.exe'
+          $json = & $exe capabilities --json | ConvertFrom-Json
+          if (-not $json.ok) { throw 'capabilities zwrocilo ok=false' }
+          if ($json.tool -ne 'vlcom') { throw "Nieoczekiwane tool: $($json.tool)" }
+          if ($json.version -ne $expected) { throw "Wersja $($json.version) rozni sie od $expected" }
+          Write-Host "vlcom $($json.version): OK"
+
+      - name: Package
+        shell: pwsh
+        run: Compress-Archive -Path 'publish/vlcom-win-x64-portable/*' -DestinationPath 'vlcom-win-x64-portable.zip'
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: vlcom-win-x64-portable
+          path: vlcom-win-x64-portable.zip
+          retention-days: 14
