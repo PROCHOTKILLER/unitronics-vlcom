@@ -60,7 +60,7 @@ public sealed class OperandTests
     [Fact]
     public void Catalog_OnlyFloatIsWordSwapped()
     {
-        OperandType swapped = Assert.Single(OperandCatalog.All.Where(info => info.WordSwapped)).Type;
+        OperandType swapped = Assert.Single(OperandCatalog.All, info => info.WordSwapped).Type;
 
         Assert.Equal(OperandType.MF, swapped);
     }
