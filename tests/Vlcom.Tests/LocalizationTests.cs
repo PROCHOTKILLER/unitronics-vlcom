@@ -6,13 +6,13 @@ namespace Vlcom.Tests;
 
 /// <summary>Serial collection: these tests change the process-wide default UI culture.</summary>
 [CollectionDefinition(Name, DisableParallelization = true)]
-public sealed class UiCultureCollection
+public sealed class UiCultureSerialGroup
 {
     /// <summary>Collection name.</summary>
     public const string Name = "UiCulture";
 }
 
-[Collection(UiCultureCollection.Name)]
+[Collection(UiCultureSerialGroup.Name)]
 public sealed class LocalizationTests
 {
     [Theory]
