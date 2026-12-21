@@ -1,4 +1,5 @@
 using Vlcom.Core.Operands;
+using Vlcom.Core.Resources;
 
 namespace Vlcom.Core.Ascii;
 
@@ -25,7 +26,7 @@ public static class ReadLimits
         OperandWidth.Bit => MaxBitsPerRequest,
         OperandWidth.Word16 => MaxWordsPerRequest,
         OperandWidth.DWord32 => MaxDWordsPerRequest,
-        _ => throw new ArgumentOutOfRangeException(nameof(width), width, "Nieznana szerokość operandu."),
+        _ => throw new ArgumentOutOfRangeException(nameof(width), width, CoreText.Operand_UnknownWidth),
     };
 }
 

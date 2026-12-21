@@ -59,10 +59,33 @@ jobs:
           $expected = ([xml](Get-Content Directory.Build.props)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
           $exe = Join-Path (Get-Location) 'publish/vlcom-win-x64-portable/vlcom.exe'
           $json = & $exe capabilities --json | ConvertFrom-Json
-          if (-not $json.ok) { throw 'capabilities zwrocilo ok=false' }
-          if ($json.tool -ne 'vlcom') { throw "Nieoczekiwane tool: $($json.tool)" }
-          if ($json.version -ne $expected) { throw "Wersja $($json.version) rozni sie od $expected" }
+          if (-not $json.ok) { throw 'capabilities returned ok=false' }
+          if ($json.tool -ne 'vlcom') { throw "Unexpected tool: $($json.tool)" }
+          if ($json.version -ne $expected) { throw "Version $($json.version) differs from $expected" }
           Write-Host "vlcom $($json.version): OK"
+
+      # Satellite resource assemblies (de, pl) must work from the single-file executable.
+      # GitHub appends 'exit $LASTEXITCODE' to pwsh steps, so the step ends with an explicit 'exit 0' after the expected non-zero exit code.
+      - name: Smoke test (UI languages en, de, pl, invalid --lang)
+        shell: pwsh
+        run: |
+          $exe = Join-Path (Get-Location) 'publish/vlcom-win-x64-portable/vlcom.exe'
+          $notes = @{}
+          foreach ($lang in 'en', 'de', 'pl') {
+            $json = & $exe --lang $lang capabilities --json | ConvertFrom-Json
+            if (-not $json.ok) { throw "capabilities --lang $lang returned ok=false" }
+            if ($json.language -ne $lang) { throw "Expected language '$lang', got '$($json.language)'" }
+            if (($json.data.languages -join ',') -ne 'en,de,pl') { throw "Unexpected languages list: $($json.data.languages -join ',')" }
+            $notes[$lang] = ($json.data.commands | Where-Object { $_.name -eq 'capabilities' }).note
+            if ([string]::IsNullOrWhiteSpace($notes[$lang])) { throw "Empty note for language '$lang'" }
+          }
+          if ($notes['de'] -eq $notes['en']) { throw "German note equals English: $($notes['de'])" }
+          if ($notes['pl'] -eq $notes['en']) { throw "Polish note equals English: $($notes['pl'])" }
+          if ($notes['de'] -eq $notes['pl']) { throw "German note equals Polish: $($notes['de'])" }
+          & $exe --lang xx capabilities --json | Out-Null
+          if ($LASTEXITCODE -ne 1) { throw "Invalid --lang should exit with 1, got $LASTEXITCODE" }
+          Write-Host 'vlcom UI languages: OK'
+          exit 0
 
       - name: Stamp build
         shell: pwsh

@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Net.Sockets;
 using System.Text;
 using Vlcom.Core.Ascii;
+using Vlcom.Core.Resources;
 
 namespace Vlcom.Core.Transport;
 
@@ -91,7 +92,7 @@ public sealed class TcpPcomTransport : IPcomTransport
         ObjectDisposedException.ThrowIf(_disposed, this);
         if (payload.Length > ushort.MaxValue)
         {
-            throw new ArgumentException("Ramka przekracza 65535 bajtów.", nameof(payload));
+            throw new ArgumentException(CoreText.Transport_FrameTooLarge, nameof(payload));
         }
 
         await _gate.WaitAsync(cancellationToken).ConfigureAwait(false);
@@ -138,7 +139,7 @@ public sealed class TcpPcomTransport : IPcomTransport
             {
                 throw new PcomProtocolException(
                     PcomProtocolErrorKind.HeaderMismatch,
-                    "Nagłówek odpowiedzi TCP (bajty 0-3) różni się od nagłówka zapytania; odpowiedź odrzucona.");
+                    CoreText.Protocol_HeaderMismatch);
             }
 
             int length = BinaryPrimitives.ReadUInt16LittleEndian(header.AsSpan(4, 2));
@@ -151,14 +152,20 @@ public sealed class TcpPcomTransport : IPcomTransport
             CloseConnection();
             throw new PcomCommunicationException(
                 PcomCommunicationFailure.Timeout,
-                $"Upłynął limit czasu {_options.Timeout.TotalMilliseconds.ToString("F0", CultureInfo.InvariantCulture)} ms ({_host}:{_port.ToString(CultureInfo.InvariantCulture)}).");
+                TextFormat.Format(
+                    CoreText.Transport_Timeout,
+                    _options.Timeout.TotalMilliseconds.ToString("F0", CultureInfo.InvariantCulture),
+                    _host + ":" + _port.ToString(CultureInfo.InvariantCulture)));
         }
         catch (Exception ex) when (ex is IOException or SocketException)
         {
             CloseConnection();
             throw new PcomCommunicationException(
                 PcomCommunicationFailure.Error,
-                $"Błąd komunikacji z {_host}:{_port.ToString(CultureInfo.InvariantCulture)}: {ex.Message}",
+                TextFormat.Format(
+                    CoreText.Transport_TcpError,
+                    _host + ":" + _port.ToString(CultureInfo.InvariantCulture),
+                    ex.Message),
                 ex);
         }
         catch (PcomProtocolException)

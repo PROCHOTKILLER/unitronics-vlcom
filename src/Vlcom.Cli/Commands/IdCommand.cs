@@ -1,5 +1,5 @@
-using System.Globalization;
 using System.Text.Json.Nodes;
+using Vlcom.Cli.Resources;
 using Vlcom.Core.Ascii;
 using Vlcom.Core.Configuration;
 using Vlcom.Core.Reporting;
@@ -24,14 +24,14 @@ internal static class IdCommand
         result.AddIssue(
             ToolIssueSeverity.Warning,
             ToolIssueCodes.UnverifiedCommand,
-            "Polecenie ID nie występuje w dokumentacji producenta; format odpowiedzi pochodzi z obserwacji.");
+            CliText.Id_UnverifiedWarning);
 
         if (context.Global.DryRun)
         {
             string frame = PcomAsciiCodec.BuildRequest(target.UnitId, "ID", string.Empty);
             result.DryRun = true;
             result.Data = new JsonObject { ["frames"] = new JsonArray { PcomAsciiCodec.Escape(frame) } };
-            result.Messages.Add("Tryb --dry-run, nic nie wysłano. Ramka: " + PcomAsciiCodec.Escape(frame));
+            result.Messages.Add(TextFormat.Format(CliText.Cli_DryRunFrame, PcomAsciiCodec.Escape(frame)));
             return result;
         }
 
@@ -61,23 +61,25 @@ internal static class IdCommand
             ["firmware"] = firmware,
         };
 
-        result.Messages.Add("Surowa odpowiedź: " + identity.Raw);
+        result.Messages.Add(TextFormat.Format(CliText.Id_Raw, identity.Raw));
         if (identity.ModelCode is null)
         {
             result.AddIssue(
                 ToolIssueSeverity.Info,
                 ToolIssueCodes.UnverifiedCommand,
-                "Model nieznany tablicy narzędzia; pokazano wyłącznie dane surowe.");
+                CliText.Id_UnknownModel);
         }
         else
         {
-            result.Messages.Add($"Model: {identity.ModelCode} ({identity.ModelName ?? "bez nazwy"}), rewizja: {identity.Revision ?? "-"}");
+            result.Messages.Add(TextFormat.Format(
+                CliText.Id_Model,
+                identity.ModelCode,
+                identity.ModelName ?? CliText.Id_NoName,
+                identity.Revision ?? "-"));
             foreach (PcomFirmwareEntry entry in identity.Firmware)
             {
                 string name = entry.TypeName ?? entry.TypeCode;
-                result.Messages.Add(string.Create(
-                    CultureInfo.InvariantCulture,
-                    $"Firmware {name}: {entry.Major}.{entry.Minor}.{entry.Build}"));
+                result.Messages.Add(TextFormat.Format(CliText.Id_Firmware, name, entry.Major, entry.Minor, entry.Build));
             }
         }
 

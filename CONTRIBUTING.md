@@ -1,37 +1,38 @@
-# Współtworzenie
+# Contributing
 
-Dziękujemy za zainteresowanie projektem `vlcom`.
+Thank you for your interest in the `vlcom` project.
 
-## Gałąź docelowa
+## Target branch
 
-Pull requesty kieruj do gałęzi **`test`**. Gałąź `main` służy do wydań stabilnych i jest aktualizowana po akceptacji zmian z `test`.
+Direct pull requests to the **`test`** branch. The `main` branch is for stable releases and is updated after changes from `test` are accepted.
 
-## Zanim zaczniesz
+## Before you start
 
-1. Otwórz issue opisujące zmianę, zwłaszcza gdy dotyczy protokołu, polityki bezpieczeństwa albo formatu `--json`.
-2. Zapisy do sterownika i polecenia sterujące wymagają wcześniejszej dyskusji; muszą przechodzić przez `SafetyPolicy`.
+1. Open an issue describing the change, especially when it concerns the protocol, the safety policy or the `--json` format.
+2. Controller writes and control commands require prior discussion; they must go through `SafetyPolicy`.
 
-## Zasady kodu
+## Code rules
 
-- .NET 10, C# (`Nullable` włączone). Ostrzeżenia kompilatora i analizatorów są błędami; wyłączenia reguł tylko w `.editorconfig` z uzasadnieniem.
-- Metody asynchroniczne przyjmują `CancellationToken`; w bibliotece `ConfigureAwait(false)`.
-- Formatowanie liczb i tekstu z `CultureInfo.InvariantCulture`; porównania z jawnym `StringComparison`.
-- Komentarze w kodzie piszemy po angielsku; wyjaśniają powód decyzji, nie powtarzają kodu. Nie odwołuj się w komentarzach do innych projektów.
-- Zmiana koperty `--json` lub kodów problemów wymaga podniesienia `SchemaVersion` albo zachowania zgodności wstecznej.
+- .NET 10, C# (`Nullable` enabled). Compiler and analyzer warnings are errors; rules may be disabled only in `.editorconfig`, with a reason.
+- Asynchronous methods take a `CancellationToken`; use `ConfigureAwait(false)` in the library.
+- Format numbers and text with `CultureInfo.InvariantCulture`; compare strings with an explicit `StringComparison`.
+- Code comments are written in English; they explain the reason for a decision and do not repeat the code. Do not refer to other projects in comments.
+- A change to the `--json` envelope or to the issue codes requires raising `SchemaVersion` or keeping backward compatibility.
+- User-facing text lives in the `.resx` files (`CoreText*.resx`, `CliText*.resx`) in English, German and Polish with identical `{0}` placeholders; the resource parity test checks this. Command names, option names, issue codes and JSON property names are not translated.
 
-## Testy
+## Tests
 
 ```powershell
 dotnet build -c Release
 dotnet test -c Release
 ```
 
-Testy nie mogą łączyć się z prawdziwymi sterownikami ani z siecią zewnętrzną. Do testów end-to-end służy serwer w procesie na `127.0.0.1`.
+Tests must not connect to real controllers or to external networks. The end-to-end tests use an in-process server on `127.0.0.1`.
 
-## Dane wrażliwe
+## Sensitive data
 
-Nie umieszczaj w commitach ani w issue: haseł, tokenów, prawdziwych adresów IP i nazw hostów, numerów seryjnych sterowników, zrzutów ruchu z instalacji produkcyjnych. W przykładach używaj `127.0.0.1` i celu `sim`.
+Do not put into commits or issues: passwords, tokens, real IP addresses and host names, controller serial numbers, traffic captures from production installations. In examples use `127.0.0.1` and the `sim` target.
 
-## Wiadomości commitów
+## Commit messages
 
-Krótkie, w trybie rozkazującym, opisujące powód zmiany.
+Short, in the imperative mood, describing the reason for the change.

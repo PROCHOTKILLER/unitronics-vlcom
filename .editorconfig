@@ -16,3 +16,6 @@ dotnet_diagnostic.CA1707.severity = none
 dotnet_diagnostic.CA1861.severity = none
 # CA2007: the xUnit analyzer (xUnit1030) forbids ConfigureAwait(false) in test methods.
 dotnet_diagnostic.CA2007.severity = none
+# CA2255: the test assembly pins the UI culture to English through a module initializer (CultureSetup);
+# xUnit has no assembly-level hook that runs before the first test, and the initializer is the intended use here.
+dotnet_diagnostic.CA2255.severity = none

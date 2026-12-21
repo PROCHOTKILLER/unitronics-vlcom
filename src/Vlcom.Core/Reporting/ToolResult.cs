@@ -1,5 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Vlcom.Core.Localization;
+using Vlcom.Core.Resources;
 
 namespace Vlcom.Core.Reporting;
 
@@ -28,9 +30,9 @@ public sealed record ToolIssue(ToolIssueSeverity Severity, string Code, string M
     {
         string severity = Severity switch
         {
-            ToolIssueSeverity.Error => "ERROR",
-            ToolIssueSeverity.Warning => "WARNING",
-            _ => "INFO",
+            ToolIssueSeverity.Error => CoreText.Severity_Error,
+            ToolIssueSeverity.Warning => CoreText.Severity_Warning,
+            _ => CoreText.Severity_Info,
         };
         return Location is null
             ? $"[{severity}] {Code}: {Message}"
@@ -112,7 +114,15 @@ public sealed class ToolResult
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(command);
         Command = command;
+        Language = UiLanguage.ActiveCode;
     }
+
+    /// <summary>Active UI language code (<c>en</c>, <c>de</c>, <c>pl</c>) the human-readable texts were produced in.</summary>
+    /// <remarks>
+    /// [ARCHITECTURE AND ADR] Additive envelope field (the <c>language</c> key); <see cref="SchemaVersion"/> stays 1.
+    /// Codes, field names and exit codes never depend on it, so agents keep relying on <c>code</c>, not on <c>message</c>.
+    /// </remarks>
+    public string Language { get; set; }
 
     /// <summary>Command name.</summary>
     public string Command { get; }
@@ -220,6 +230,7 @@ public static class ToolResultJson
             ["schemaVersion"] = ToolResult.SchemaVersion,
             ["tool"] = ToolResult.ToolName,
             ["version"] = toolVersion,
+            ["language"] = result.Language,
             ["command"] = result.Command,
             ["ok"] = result.Ok,
             ["exitCode"] = result.ExitCode,

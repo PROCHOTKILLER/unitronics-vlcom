@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using Vlcom.Core.Reporting;
+using Vlcom.Core.Resources;
 
 namespace Vlcom.Core.Operands;
 
@@ -81,14 +82,14 @@ public sealed record OperandAddress(OperandType Type, int Start, int Count)
 
         if (string.IsNullOrWhiteSpace(text))
         {
-            error = "Pusty adres operandu.";
+            error = CoreText.Address_Empty;
             return false;
         }
 
         Match match = OperandAddressGrammar.Address().Match(text);
         if (!match.Success)
         {
-            error = $"Niepoprawny adres operandu '{text}'. Oczekiwano np. MI10, MI 10, MI10..19, MI10:10, T5, T5.Current.";
+            error = TextFormat.Format(CoreText.Address_Invalid, text);
             return false;
         }
 
@@ -98,14 +99,14 @@ public sealed record OperandAddress(OperandType Type, int Start, int Count)
         if (!OperandCatalog.TryFind(prefix, suffix, out OperandTypeInfo? info))
         {
             error = OperandCatalog.IsKnownPrefix(prefix)
-                ? $"Adres '{text}': przyrostek '.{suffix}' jest niedozwolony dla typu {prefix}."
-                : $"Adres '{text}': nieznany typ operandu '{prefix}'. Dozwolone: {KnownPrefixes()}.";
+                ? TextFormat.Format(CoreText.Address_SuffixNotAllowed, text, suffix, prefix)
+                : TextFormat.Format(CoreText.Address_UnknownType, text, prefix, KnownPrefixes());
             return false;
         }
 
         if (!TryParseNumber(match.Groups["start"].Value, out long start))
         {
-            error = $"Adres '{text}': numer poza zakresem 0-{MaxAddress.ToString(CultureInfo.InvariantCulture)}.";
+            error = TextFormat.Format(CoreText.Address_NumberOutOfRange, text, MaxAddress);
             return false;
         }
 
@@ -114,7 +115,7 @@ public sealed record OperandAddress(OperandType Type, int Start, int Count)
         {
             if (!TryParseNumber(match.Groups["end"].Value, out long end) || end < start)
             {
-                error = $"Adres '{text}': koniec zakresu musi być liczbą nie mniejszą niż początek.";
+                error = TextFormat.Format(CoreText.Address_RangeEnd, text);
                 return false;
             }
 
@@ -124,14 +125,14 @@ public sealed record OperandAddress(OperandType Type, int Start, int Count)
         {
             if (!TryParseNumber(match.Groups["count"].Value, out count) || count < 1)
             {
-                error = $"Adres '{text}': liczność musi być liczbą co najmniej 1.";
+                error = TextFormat.Format(CoreText.Address_CountMin, text);
                 return false;
             }
         }
 
         if (start > MaxAddress || start + count - 1 > MaxAddress)
         {
-            error = $"Adres '{text}': zakres wykracza poza 0-{MaxAddress.ToString(CultureInfo.InvariantCulture)}.";
+            error = TextFormat.Format(CoreText.Address_RangeExceeds, text, MaxAddress);
             return false;
         }
 

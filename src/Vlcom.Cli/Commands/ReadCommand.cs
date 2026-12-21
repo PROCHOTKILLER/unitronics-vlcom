@@ -1,5 +1,5 @@
-using System.Globalization;
 using System.Text.Json.Nodes;
+using Vlcom.Cli.Resources;
 using Vlcom.Core.Ascii;
 using Vlcom.Core.Configuration;
 using Vlcom.Core.Operands;
@@ -19,7 +19,7 @@ internal static class ReadCommand
 
         if (context.Options.Positionals.Count == 0)
         {
-            throw new UsageException("Podaj co najmniej jeden adres operandu, np. MI10:5.");
+            throw new UsageException(CliText.Read_NeedAddress);
         }
 
         var addresses = new List<OperandAddress>();
@@ -49,7 +49,7 @@ internal static class ReadCommand
             result.DryRun = true;
             result.Summary["frames"] = frames.Count;
             result.Data = new JsonObject { ["target"] = target.Name, ["frames"] = frames };
-            result.Messages.Add("Tryb --dry-run, nic nie wysłano.");
+            result.Messages.Add(CliText.Cli_DryRunNothingSent);
             return result;
         }
 
@@ -70,12 +70,12 @@ internal static class ReadCommand
 
         result.Summary["values"] = values.Count;
         result.Data = new JsonObject { ["target"] = target.Name, ["values"] = values };
-        foreach (string line in CommandSupport.FormatTable(["Operand", "Wartość", "Surowo"], rows))
+        foreach (string line in CommandSupport.FormatTable([CliText.Read_Col_Operand, CliText.Read_Col_Value, CliText.Read_Col_Raw], rows))
         {
             result.Messages.Add(line);
         }
 
-        result.Messages.Add($"Odczytano wartości: {values.Count.ToString(CultureInfo.InvariantCulture)}");
+        result.Messages.Add(TextFormat.Format(CliText.Read_Count, values.Count));
         return result;
     }
 }

@@ -1,4 +1,5 @@
 using System.Globalization;
+using Vlcom.Core.Resources;
 
 namespace Vlcom.Core.Ascii;
 
@@ -93,26 +94,26 @@ public static class PcomAsciiCodec
         {
             throw new PcomProtocolException(
                 PcomProtocolErrorKind.FrameTooShort,
-                $"Odpowiedź ma {text.Length.ToString(CultureInfo.InvariantCulture)} znaków, minimum to {MinimumResponseLength.ToString(CultureInfo.InvariantCulture)}.");
+                TextFormat.Format(CoreText.Protocol_FrameTooShort, text.Length, MinimumResponseLength));
         }
 
         if (text[0] != '/')
         {
-            throw new PcomProtocolException(PcomProtocolErrorKind.BadFrameStart, "Odpowiedź nie zaczyna się od znaku '/'.");
+            throw new PcomProtocolException(PcomProtocolErrorKind.BadFrameStart, CoreText.Protocol_BadFrameStart);
         }
 
         if (text[1] == 'E')
         {
             throw new PcomProtocolException(
                 PcomProtocolErrorKind.DeviceError,
-                $"Sterownik zwrócił ramkę błędu (kod {text.AsSpan(4, 2)}); format ramki błędu jest niepotwierdzony na sterowniku.");
+                TextFormat.Format(CoreText.Protocol_DeviceError, text.Substring(4, 2)));
         }
 
         if (text[1] != 'A')
         {
             throw new PcomProtocolException(
                 PcomProtocolErrorKind.UnexpectedStatus,
-                $"Nieoczekiwany znak statusu odpowiedzi '{text[1]}' (oczekiwano 'A').");
+                TextFormat.Format(CoreText.Protocol_UnexpectedStatus, text[1]));
         }
 
         // [ARCHITECTURE AND ADR] Checksum without STX1 ('/A'): the documentation computes the checksum without the frame start marker.
@@ -123,7 +124,7 @@ public static class PcomAsciiCodec
         {
             throw new PcomProtocolException(
                 PcomProtocolErrorKind.BadChecksum,
-                $"Zła suma kontrolna odpowiedzi: otrzymano {actualChecksum}, obliczono {expectedChecksum}.");
+                TextFormat.Format(CoreText.Protocol_BadChecksum, actualChecksum, expectedChecksum));
         }
 
         if (!int.TryParse(text.AsSpan(2, 2), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out int unitId)
@@ -131,7 +132,10 @@ public static class PcomAsciiCodec
         {
             throw new PcomProtocolException(
                 PcomProtocolErrorKind.UnitIdMismatch,
-                $"UnitID w odpowiedzi ({text.AsSpan(2, 2)}) różni się od oczekiwanego ({expectedUnitId.ToString("X2", CultureInfo.InvariantCulture)}).");
+                TextFormat.Format(
+                    CoreText.Protocol_UnitIdMismatch,
+                    text.Substring(2, 2),
+                    expectedUnitId.ToString("X2", CultureInfo.InvariantCulture)));
         }
 
         // The response repeats only the first 2 characters of the request code (RNL -> RN).
@@ -141,7 +145,7 @@ public static class PcomAsciiCodec
         {
             throw new PcomProtocolException(
                 PcomProtocolErrorKind.CommandMismatch,
-                $"Kod polecenia w odpowiedzi ({echo}) różni się od oczekiwanego ({expectedEcho}).");
+                TextFormat.Format(CoreText.Protocol_CommandMismatch, echo.ToString(), expectedEcho.ToString()));
         }
 
         return text[6..^2];
@@ -164,7 +168,7 @@ public static class PcomAsciiCodec
                 '1' => true,
                 _ => throw new PcomProtocolException(
                     PcomProtocolErrorKind.BadData,
-                    $"Niepoprawny znak bitu '{data[i]}' na pozycji {i.ToString(CultureInfo.InvariantCulture)}."),
+                    TextFormat.Format(CoreText.Protocol_BadBit, data[i], i)),
             };
         }
 
@@ -230,7 +234,7 @@ public static class PcomAsciiCodec
         {
             throw new PcomProtocolException(
                 PcomProtocolErrorKind.BadData,
-                $"Dane odpowiedzi mają {data.Length.ToString(CultureInfo.InvariantCulture)} znaków, oczekiwano {expected.ToString(CultureInfo.InvariantCulture)}.");
+                TextFormat.Format(CoreText.Protocol_BadDataLength, data.Length, expected));
         }
     }
 
@@ -238,7 +242,7 @@ public static class PcomAsciiCodec
     {
         if (!uint.TryParse(digits, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out uint value))
         {
-            throw new PcomProtocolException(PcomProtocolErrorKind.BadData, $"Niepoprawne cyfry szesnastkowe '{digits}'.");
+            throw new PcomProtocolException(PcomProtocolErrorKind.BadData, TextFormat.Format(CoreText.Protocol_BadHex, digits.ToString()));
         }
 
         return value;

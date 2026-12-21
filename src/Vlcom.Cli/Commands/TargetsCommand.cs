@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json.Nodes;
+using Vlcom.Cli.Resources;
 using Vlcom.Core.Configuration;
 using Vlcom.Core.Reporting;
 
@@ -47,8 +48,8 @@ internal static class TargetsCommand
                 isTcp ? "tcp" : "serial",
                 endpoint,
                 target.UnitId.ToString(CultureInfo.InvariantCulture),
-                target.AllowWrite ? "tak" : "nie",
-                target.AllowControl ? "tak" : "nie",
+                target.AllowWrite ? CliText.Common_Yes : CliText.Common_No,
+                target.AllowControl ? CliText.Common_Yes : CliText.Common_No,
             ]);
         }
 
@@ -57,11 +58,20 @@ internal static class TargetsCommand
 
         if (options.Targets.Count == 0)
         {
-            result.Messages.Add("Brak celów w konfiguracji. Dodaj sekcję Targets w appsettings.Local.json albo użyj --host / --serial.");
+            result.Messages.Add(CliText.Targets_None);
         }
         else
         {
-            foreach (string line in CommandSupport.FormatTable(["Cel", "Transport", "Adres", "UnitId", "Zapis", "Sterowanie"], rows))
+            string[] headers =
+            [
+                CliText.Targets_Col_Target,
+                CliText.Targets_Col_Transport,
+                CliText.Targets_Col_Address,
+                CliText.Targets_Col_UnitId,
+                CliText.Targets_Col_Write,
+                CliText.Targets_Col_Control,
+            ];
+            foreach (string line in CommandSupport.FormatTable(headers, rows))
             {
                 result.Messages.Add(line);
             }

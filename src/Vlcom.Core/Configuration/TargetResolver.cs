@@ -1,6 +1,6 @@
-using System.Globalization;
 using System.IO.Ports;
 using Vlcom.Core.Reporting;
+using Vlcom.Core.Resources;
 using Vlcom.Core.Transport;
 
 namespace Vlcom.Core.Configuration;
@@ -49,7 +49,7 @@ public sealed record ResolvedTarget(
 
     /// <summary>Serial port settings (serial transport only).</summary>
     public PcomSerialSettings ToSerialSettings() =>
-        new(SerialPort ?? throw new InvalidOperationException("Cel nie ma portu szeregowego."), BaudRate, SerialParity);
+        new(SerialPort ?? throw new InvalidOperationException(CoreText.Target_NoSerialPort), BaudRate, SerialParity);
 }
 
 /// <summary>Target selection from command-line options.</summary>
@@ -89,12 +89,12 @@ public static class TargetResolver
         int modes = (selection.TargetName is null ? 0 : 1) + (selection.Host is null ? 0 : 1) + (selection.SerialPort is null ? 0 : 1);
         if (modes == 0)
         {
-            throw Usage("Podaj cel: --target <nazwa>, --host <adres> albo --serial <port>.");
+            throw Usage(CoreText.Target_Required);
         }
 
         if (modes > 1)
         {
-            throw Usage("Opcje --target, --host i --serial wykluczają się wzajemnie.");
+            throw Usage(CoreText.Target_Exclusive);
         }
 
         ValidateOverrides(selection);
@@ -111,7 +111,7 @@ public static class TargetResolver
     {
         if (selection.Port is not null || selection.BaudRate is not null)
         {
-            throw Usage("Opcje --port i --baud nie łączą się z --target (adres i prędkość pochodzą z konfiguracji).");
+            throw Usage(CoreText.Target_PortBaudWithTarget);
         }
 
         string wanted = selection.TargetName!;
@@ -120,11 +120,11 @@ public static class TargetResolver
         if (target is null)
         {
             string known = options.Targets.Count == 0
-                ? "brak celów w konfiguracji"
+                ? CoreText.Target_NoneConfigured
                 : string.Join(", ", options.Targets.Select(candidate => candidate.Name));
             throw new VlcomConfigurationException(
                 ToolIssueCodes.TargetUnknown,
-                $"Nieznany cel '{wanted}'. Znane cele: {known}.");
+                TextFormat.Format(CoreText.Target_Unknown, wanted, known));
         }
 
         bool isTcp = string.Equals(target.Transport, "tcp", StringComparison.OrdinalIgnoreCase);
@@ -151,12 +151,12 @@ public static class TargetResolver
         bool isTcp = selection.Host is not null;
         if (isTcp && selection.BaudRate is not null)
         {
-            throw Usage("Opcja --baud dotyczy tylko --serial.");
+            throw Usage(CoreText.Target_BaudOnlySerial);
         }
 
         if (!isTcp && selection.Port is not null)
         {
-            throw Usage("Opcja --port dotyczy tylko --host.");
+            throw Usage(CoreText.Target_PortOnlyHost);
         }
 
         // [INTENT AND RATIONALE]
@@ -192,7 +192,7 @@ public static class TargetResolver
         {
             throw new VlcomConfigurationException(
                 ToolIssueCodes.InvalidArgument,
-                $"Opcja {option}: wartość {number.ToString(CultureInfo.InvariantCulture)} poza zakresem {min.ToString(CultureInfo.InvariantCulture)}-{max.ToString(CultureInfo.InvariantCulture)}.");
+                TextFormat.Format(CoreText.Target_OutOfRange, option, number, min, max));
         }
     }
 

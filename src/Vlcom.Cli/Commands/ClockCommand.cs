@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json.Nodes;
+using Vlcom.Cli.Resources;
 using Vlcom.Core.Ascii;
 using Vlcom.Core.Configuration;
 using Vlcom.Core.Reporting;
@@ -26,7 +27,7 @@ internal static class ClockCommand
             string frame = PcomAsciiCodec.BuildRequest(target.UnitId, "RC", string.Empty);
             result.DryRun = true;
             result.Data = new JsonObject { ["frames"] = new JsonArray { PcomAsciiCodec.Escape(frame) } };
-            result.Messages.Add("Tryb --dry-run, nic nie wysłano. Ramka: " + PcomAsciiCodec.Escape(frame));
+            result.Messages.Add(TextFormat.Format(CliText.Cli_DryRunFrame, PcomAsciiCodec.Escape(frame)));
             return result;
         }
 
@@ -42,7 +43,7 @@ internal static class ClockCommand
             ["raw"] = reading.Raw,
         };
 
-        result.Messages.Add($"Zegar sterownika: {timestamp} (kod dnia tygodnia {reading.DayOfWeekCode.ToString(CultureInfo.InvariantCulture)}, surowo {reading.Raw})");
+        result.Messages.Add(TextFormat.Format(CliText.Clock_Reading, timestamp, reading.DayOfWeekCode, reading.Raw));
         return result;
     }
 }

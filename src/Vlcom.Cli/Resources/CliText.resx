@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Help_Text" xml:space="preserve"><value>vlcom - PCOM client for Unitronics Vision/Samba controllers (stage E0: read only)
+
+Usage:
+  vlcom &lt;command&gt; [arguments] [options]
+
+Commands:
+  capabilities               list of commands and operands with their status (no connection)
+  targets                    targets from the configuration (appsettings.json, appsettings.Local.json, VLCOM__*)
+  id                         controller identification (ID command, not confirmed on hardware)
+  read &lt;address&gt; [&lt;address&gt;...]  read operands, e.g. MI10:5  MB0..15  MF2  T5.Current
+  clock                      read the controller clock (RC)
+
+Target selection (exactly one of):
+  --target &lt;name&gt;           target from the configuration (allows --unit and --timeout)
+  --host &lt;address&gt; [--port N]  ad hoc TCP target (default port 20256), read only
+  --serial &lt;port&gt; [--baud N]   ad hoc serial-port target (default 57600), read only
+
+Options:
+  --unit &lt;n&gt;                 controller UnitID (0-255)
+  --timeout &lt;ms&gt;             time limit of a single attempt
+  --json                     result as a JSON envelope on stdout
+  --dry-run                  show the read frames without sending them
+  --trace                    print TX/RX frames on stderr
+  --lang &lt;en|de|pl&gt;          output language (default: environment variable VLCOM_LANG, then the system language, then en)
+  -h, --help                 this help
+
+Exit codes: 0 success, 1 invalid usage, 2 communication error, 3 protocol or controller error, 4 policy block.
+
+Examples:
+  vlcom capabilities --json
+  vlcom id --target sim --trace
+  vlcom read MI10:5 MB0..15 MF2 --target sim
+  vlcom read MI0 --host 127.0.0.1 --dry-run
+  vlcom --lang de capabilities</value></data>
+
+  <data name="Cli_NoCommand" xml:space="preserve"><value>No command given. Use: vlcom --help.</value></data>
+  <data name="Cli_UnknownCommand" xml:space="preserve"><value>Unknown command '{0}'. Use: vlcom --help.</value></data>
+  <data name="Cli_UnknownOption" xml:space="preserve"><value>Unknown option --{0}. Use: vlcom --help.</value></data>
+  <data name="Cli_OptionNeedsValue" xml:space="preserve"><value>Option --{0} requires a value.</value></data>
+  <data name="Cli_OptionRepeated" xml:space="preserve"><value>Option --{0} was given more than once.</value></data>
+  <data name="Cli_NotInteger" xml:space="preserve"><value>Option --{0}: '{1}' is not an integer.</value></data>
+  <data name="Cli_NoHost" xml:space="preserve"><value>The TCP target has no host address.</value></data>
+  <data name="Cli_Cancelled" xml:space="preserve"><value>The operation was cancelled.</value></data>
+  <data name="Cli_ConfigLoad" xml:space="preserve"><value>Cannot load the configuration: {0}</value></data>
+  <data name="Cli_DryRunNothingSent" xml:space="preserve"><value>--dry-run mode, nothing was sent.</value></data>
+  <data name="Cli_DryRunFrame" xml:space="preserve"><value>--dry-run mode, nothing was sent. Frame: {0}</value></data>
+
+  <data name="Clock_Reading" xml:space="preserve"><value>Controller clock: {0} (day-of-week code {1}, raw {2})</value></data>
+
+  <data name="Id_UnverifiedWarning" xml:space="preserve"><value>The ID command does not appear in the manufacturer's documentation; the response format comes from observation.</value></data>
+  <data name="Id_Raw" xml:space="preserve"><value>Raw response: {0}</value></data>
+  <data name="Id_UnknownModel" xml:space="preserve"><value>Model unknown to the tool's table; only raw data is shown.</value></data>
+  <data name="Id_Model" xml:space="preserve"><value>Model: {0} ({1}), revision: {2}</value></data>
+  <data name="Id_NoName" xml:space="preserve"><value>no name</value></data>
+  <data name="Id_Firmware" xml:space="preserve"><value>Firmware {0}: {1}.{2}.{3}</value></data>
+
+  <data name="Read_NeedAddress" xml:space="preserve"><value>Specify at least one operand address, e.g. MI10:5.</value></data>
+  <data name="Read_Col_Operand" xml:space="preserve"><value>Operand</value></data>
+  <data name="Read_Col_Value" xml:space="preserve"><value>Value</value></data>
+  <data name="Read_Col_Raw" xml:space="preserve"><value>Raw</value></data>
+  <data name="Read_Count" xml:space="preserve"><value>Values read: {0}</value></data>
+
+  <data name="Targets_None" xml:space="preserve"><value>No targets in the configuration. Add a Targets section to appsettings.Local.json or use --host / --serial.</value></data>
+  <data name="Targets_Col_Target" xml:space="preserve"><value>Target</value></data>
+  <data name="Targets_Col_Transport" xml:space="preserve"><value>Transport</value></data>
+  <data name="Targets_Col_Address" xml:space="preserve"><value>Address</value></data>
+  <data name="Targets_Col_UnitId" xml:space="preserve"><value>UnitId</value></data>
+  <data name="Targets_Col_Write" xml:space="preserve"><value>Write</value></data>
+  <data name="Targets_Col_Control" xml:space="preserve"><value>Control</value></data>
+  <data name="Common_Yes" xml:space="preserve"><value>yes</value></data>
+  <data name="Common_No" xml:space="preserve"><value>no</value></data>
+
+  <data name="Cap_CommandsHeading" xml:space="preserve"><value>Commands:</value></data>
+  <data name="Cap_Col_Command" xml:space="preserve"><value>Command</value></data>
+  <data name="Cap_Col_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Cap_Col_Stage" xml:space="preserve"><value>Stage</value></data>
+  <data name="Cap_Col_Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="Cap_OperandsHeading" xml:space="preserve"><value>Operands (ASCII read: implemented; binary read E1 and write E2: planned):</value></data>
+  <data name="Cap_Col_Operand" xml:space="preserve"><value>Operand</value></data>
+  <data name="Cap_Col_Bits" xml:space="preserve"><value>Bits</value></data>
+  <data name="Cap_Col_AsciiCode" xml:space="preserve"><value>ASCII code</value></data>
+  <data name="Cap_Col_BinaryCode" xml:space="preserve"><value>Code #77</value></data>
+  <data name="Cap_Col_Class" xml:space="preserve"><value>Class</value></data>
+
+  <data name="Cap_Note_Capabilities" xml:space="preserve"><value>List of commands and operands; no connection.</value></data>
+  <data name="Cap_Note_Targets" xml:space="preserve"><value>Targets from the configuration; no connection.</value></data>
+  <data name="Cap_Note_Id" xml:space="preserve"><value>ID command outside the manufacturer's documentation; model table incomplete.</value></data>
+  <data name="Cap_Note_Read" xml:space="preserve"><value>PCOM ASCII operand read; long ranges are split into several requests.</value></data>
+  <data name="Cap_Note_Clock" xml:space="preserve"><value>RC clock read; BCD encoding confirmed on a Vision controller.</value></data>
+  <data name="Cap_Note_Watch" xml:space="preserve"><value>Cyclic read (CSV/JSONL).</value></data>
+  <data name="Cap_Note_Write" xml:space="preserve"><value>Operand write with a safety policy and an audit log.</value></data>
+  <data name="Cap_Note_ClockSet" xml:space="preserve"><value>Clock write.</value></data>
+  <data name="Cap_Note_Run" xml:space="preserve"><value>RUN control (CCR, unconfirmed).</value></data>
+  <data name="Cap_Note_Stop" xml:space="preserve"><value>STOP control (CCS, unconfirmed).</value></data>
+  <data name="Cap_Note_Reset" xml:space="preserve"><value>RESET control (CCE, unconfirmed).</value></data>
+  <data name="Cap_Note_Init" xml:space="preserve"><value>Initialization (CCI, unconfirmed); requires confirmation by typing the target name.</value></data>
+  <data name="Cap_Note_DtRead" xml:space="preserve"><value>Data Tables read.</value></data>
+  <data name="Cap_Note_DtWrite" xml:space="preserve"><value>Data Tables write.</value></data>
+  <data name="Cap_Note_SdList" xml:space="preserve"><value>SD card file list (non-public protocol).</value></data>
+  <data name="Cap_Note_SdGet" xml:space="preserve"><value>SD card file download (non-public protocol).</value></data>
+</root>

@@ -1,4 +1,5 @@
 using System.Globalization;
+using Vlcom.Cli.Resources;
 using Vlcom.Core.Reporting;
 
 namespace Vlcom.Cli.Commands;
@@ -20,7 +21,8 @@ internal sealed class UsageException : Exception
 /// <param name="DryRun">Show read frames without sending them.</param>
 /// <param name="Trace">TX/RX frame trace on stderr.</param>
 /// <param name="Help">Display help.</param>
-internal sealed record GlobalOptions(bool Json, bool DryRun, bool Trace, bool Help)
+/// <param name="Lang">The <c>--lang</c> value (not validated here), or <c>null</c> when the option was not given.</param>
+internal sealed record GlobalOptions(bool Json, bool DryRun, bool Trace, bool Help, string? Lang = null)
 {
     /// <summary>Extracts global options and returns the remaining arguments in their original order.</summary>
     /// <param name="args">Process arguments.</param>
@@ -32,10 +34,38 @@ internal sealed record GlobalOptions(bool Json, bool DryRun, bool Trace, bool He
         bool dryRun = false;
         bool trace = false;
         bool help = false;
+        string? lang = null;
         var remaining = new List<string>();
+        List<string> all = [.. args];
 
-        foreach (string arg in args)
+        for (int i = 0; i < all.Count; i++)
         {
+            string arg = all[i];
+
+            // [ERROR HANDLING AND EDGE CASES]
+            // --lang takes the next argument as its value unless that argument looks like another option; a missing value
+            // becomes an empty string, which UiLanguage rejects as an unsupported language (usage error, exit code 1).
+            if (arg.StartsWith("--lang=", StringComparison.Ordinal))
+            {
+                lang = arg["--lang=".Length..];
+                continue;
+            }
+
+            if (arg == "--lang")
+            {
+                if (i + 1 < all.Count && !all[i + 1].StartsWith('-'))
+                {
+                    i++;
+                    lang = all[i];
+                }
+                else
+                {
+                    lang = string.Empty;
+                }
+
+                continue;
+            }
+
             switch (arg)
             {
                 case "--json":
@@ -57,7 +87,7 @@ internal sealed record GlobalOptions(bool Json, bool DryRun, bool Trace, bool He
             }
         }
 
-        return (new GlobalOptions(json, dryRun, trace, help), remaining);
+        return (new GlobalOptions(json, dryRun, trace, help, lang), remaining);
     }
 }
 
@@ -103,7 +133,7 @@ internal sealed class CliOptions
 
             if (Array.IndexOf(ValueOptions, name) < 0)
             {
-                throw new UsageException($"Nieznana opcja --{name}. Użyj: vlcom --help.");
+                throw new UsageException(TextFormat.Format(CliText.Cli_UnknownOption, name));
             }
 
             string value;
@@ -118,12 +148,12 @@ internal sealed class CliOptions
             }
             else
             {
-                throw new UsageException($"Opcja --{name} wymaga wartości.");
+                throw new UsageException(TextFormat.Format(CliText.Cli_OptionNeedsValue, name));
             }
 
             if (!options._values.TryAdd(name, value))
             {
-                throw new UsageException($"Opcja --{name} została podana więcej niż raz.");
+                throw new UsageException(TextFormat.Format(CliText.Cli_OptionRepeated, name));
             }
         }
 
@@ -146,7 +176,7 @@ internal sealed class CliOptions
 
         if (!int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int value))
         {
-            throw new UsageException($"Opcja --{name}: '{text}' nie jest liczbą całkowitą.", ToolIssueCodes.InvalidArgument);
+            throw new UsageException(TextFormat.Format(CliText.Cli_NotInteger, name, text), ToolIssueCodes.InvalidArgument);
         }
 
         return value;

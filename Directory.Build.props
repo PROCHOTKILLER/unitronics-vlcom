@@ -18,6 +18,14 @@
     <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
   </PropertyGroup>
 
+  <!-- Localization: English is the neutral resource language; German and Polish ship as satellite assemblies.
+       SatelliteResourceLanguages also keeps dependency satellites (other cultures) out of the build and publish output.
+       InvariantGlobalization is deliberately NOT enabled: it would make the de/pl cultures unavailable. -->
+  <PropertyGroup>
+    <NeutralLanguage>en</NeutralLanguage>
+    <SatelliteResourceLanguages>de;pl</SatelliteResourceLanguages>
+  </PropertyGroup>
+
   <!-- Release: source paths in the PDB and in vlcom.exe start with /_/ instead of the build machine's directory,
        so the public package does not reveal user directory names. Debug stays unmapped (convenient debugging in VS). -->
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">

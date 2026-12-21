@@ -1,5 +1,6 @@
 using Vlcom.Core.Configuration;
 using Vlcom.Core.Operands;
+using Vlcom.Core.Resources;
 
 namespace Vlcom.Core.Safety;
 
@@ -66,22 +67,22 @@ public static class SafetyPolicy
 
         if (!Enum.IsDefined(operation))
         {
-            return SafetyDecision.Deny("Nieznany rodzaj operacji; domyślnie odmowa.");
+            return SafetyDecision.Deny(CoreText.Safety_UnknownOperation);
         }
 
         if (target.IsAdHoc)
         {
-            return SafetyDecision.Deny("Cel podany ad hoc (--host/--serial) nigdy nie dopuszcza zapisu ani sterowania; użyj celu z konfiguracji.");
+            return SafetyDecision.Deny(CoreText.Safety_AdHoc);
         }
 
         if (!switches.AllowWrite)
         {
-            return SafetyDecision.Deny("Brak flagi --allow-write.");
+            return SafetyDecision.Deny(CoreText.Safety_NoAllowWriteFlag);
         }
 
         if (!target.AllowWrite)
         {
-            return SafetyDecision.Deny($"Cel '{target.Name}' nie ma AllowWrite: true w konfiguracji.");
+            return SafetyDecision.Deny(TextFormat.Format(CoreText.Safety_TargetNoWrite, target.Name));
         }
 
         if (operation == OperationKind.Write)
@@ -91,18 +92,18 @@ public static class SafetyPolicy
 
         if (!switches.AllowControl)
         {
-            return SafetyDecision.Deny("Sterowanie i obszary systemowe wymagają flagi --allow-control.");
+            return SafetyDecision.Deny(CoreText.Safety_NeedsAllowControl);
         }
 
         if (!target.AllowControl)
         {
-            return SafetyDecision.Deny($"Cel '{target.Name}' nie ma AllowControl: true w konfiguracji.");
+            return SafetyDecision.Deny(TextFormat.Format(CoreText.Safety_TargetNoControl, target.Name));
         }
 
         if (operation == OperationKind.Initialize
             && !string.Equals(switches.ConfirmInit, target.Name, StringComparison.Ordinal))
         {
-            return SafetyDecision.Deny($"Inicjalizacja wymaga --confirm-init z dokładną nazwą celu '{target.Name}'.");
+            return SafetyDecision.Deny(TextFormat.Format(CoreText.Safety_InitConfirm, target.Name));
         }
 
         return SafetyDecision.Allow();
