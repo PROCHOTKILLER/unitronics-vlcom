@@ -1,5 +1,12 @@
 # vlcom
 
+> **These are the sources of the Windows 7 SP1 and 8.1 file of release `v0.1.0-beta.1`** (`vlcom-0.1.0-beta.1-net48.zip`): the code of that tag, built for **.NET Framework 4.8**. This branch is not developed further. Current work for these systems is on [`compatibility/net48`](../../tree/compatibility/net48).
+>
+> - Requirements: Windows 7 SP1, 8.1, 10 or 11, 32-bit or 64-bit, with .NET Framework 4.8. Windows 7 SP1 needs the updates KB4490628 and then KB4474419 first.
+> - Build with the .NET 10 SDK: `dotnet publish src/Vlcom.Cli/Vlcom.Cli.csproj -c Release -o publish/vlcom-net48`. The result is a folder; `vlcom.exe` does not start without the libraries next to it.
+>
+> The text below is the README of the release. What it says about `win-x64` packages applies to the .NET 10 version.
+
 `vlcom` to narzędzie wiersza poleceń (.NET 10, C#) do komunikacji PCOM ze sterownikami Unitronics Vision i Samba. Jest przeznaczone zarówno dla ludzi, jak i dla agentów AI: każde polecenie ma stabilną kopertę JSON (`--json`), stałe kody problemów i stałe kody wyjścia.
 
 > Status: **etap E0 (wersja 0.1.0-beta.1)** - szkielet i odczyt. Zapis, sterowanie (RUN/STOP/RESET/INIT), Data Tables i karta SD są zaplanowane na kolejne etapy i nie są jeszcze dostępne.

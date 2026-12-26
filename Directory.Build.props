@@ -6,9 +6,15 @@
     <Product>vlcom</Product>
     <Company>wiking.tech</Company>
     <LangVersion>latest</LangVersion>
-    <Nullable>enable</Nullable>
+    <!-- The .NET Framework reference assemblies carry no nullable annotations, so flow warnings would be noise here.
+         The same sources are checked with full nullable analysis on the test branch. -->
+    <Nullable>annotations</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <!-- All projects target net10.0 AnyCPU (no Jet and no Windows dependency). -->
+    <!-- All projects target net48 AnyCPU: a 64-bit process on 64-bit Windows, a 32-bit one on 32-bit Windows 7. -->
+    <Prefer32Bit>false</Prefer32Bit>
+    <!-- Core shows its internals to Tests; embedded polyfills stay private to each assembly and do not clash. -->
+    <PolyUseEmbeddedAttribute>true</PolyUseEmbeddedAttribute>
+    <PolyArgumentExceptions>true</PolyArgumentExceptions>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <!-- Compiler and code analysis warnings are errors; deliberate rule suppressions, with reasons, live in .editorconfig.

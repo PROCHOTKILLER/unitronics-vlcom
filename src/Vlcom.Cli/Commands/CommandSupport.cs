@@ -60,7 +60,7 @@ internal static class CommandSupport
     {
         bool flag => JsonValue.Create(flag),
         long number => JsonValue.Create(number),
-        float real when float.IsFinite(real) => JsonValue.Create(real),
+        float real when float.IsFinite(real) => JsonNode.Parse(RoundTripText.Format(real)),
         _ => null,
     };
 
@@ -70,7 +70,7 @@ internal static class CommandSupport
     {
         bool flag => flag ? "1" : "0",
         long number => number.ToString(CultureInfo.InvariantCulture),
-        float real => real.ToString(CultureInfo.InvariantCulture),
+        float real => RoundTripText.Format(real),
         _ => string.Empty,
     };
 

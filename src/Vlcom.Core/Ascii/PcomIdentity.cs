@@ -82,6 +82,8 @@ public static partial class PcomIdentityParser
         return entries;
     }
 
-    [GeneratedRegex("([0-9x]{3})([0-9x]{3})([0-9x]{2})([A-Z]+)", RegexOptions.CultureInvariant)]
-    private static partial Regex FirmwarePattern();
+    private static readonly Regex FirmwareRegex =
+        new("([0-9x]{3})([0-9x]{3})([0-9x]{2})([A-Z]+)", RegexOptions.CultureInvariant);
+
+    private static Regex FirmwarePattern() => FirmwareRegex;
 }

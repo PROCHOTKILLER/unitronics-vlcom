@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, test]
+    branches: [compatibility/net48-0.1.0-beta.1]
   pull_request:
-    branches: [main, test]
+    branches: [compatibility/net48-0.1.0-beta.1]
   workflow_dispatch:
 
 permissions:
@@ -16,16 +16,15 @@ concurrency:
 
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # .NET Framework tests need a Windows runner. The runner is not Windows 7 or 8.1: those are checked by hand.
+    runs-on: windows-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           dotnet-version: "10.0.x"
-          cache: true
-          cache-dependency-path: "**/*.csproj"
 
       # The solution file name differs between branches (test/main), so the single .slnx in the root is picked up implicitly.
       - name: Restore
@@ -37,11 +36,13 @@ jobs:
       - name: Test
         run: dotnet test --no-build -c Release
 
-  test-package:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/test'
+  package:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/compatibility/net48-0.1.0-beta.1'
     needs: build-and-test
     runs-on: windows-latest
     timeout-minutes: 20
+    env:
+      OUT_DIR: publish/vlcom-net48
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
@@ -49,31 +50,31 @@ jobs:
         with:
           dotnet-version: "10.0.x"
 
-      - name: Publish (Portable-win-x64 profile)
-        shell: pwsh
-        run: dotnet publish src/Vlcom.Cli/Vlcom.Cli.csproj -p:PublishProfile=Portable-win-x64
+      - name: Publish
+        run: dotnet publish src/Vlcom.Cli/Vlcom.Cli.csproj -c Release -o ${{ env.OUT_DIR }}
 
-      - name: Smoke test (capabilities, version matches Directory.Build.props)
+      - name: Smoke test (AnyCPU, capabilities, version matches Directory.Build.props)
         shell: pwsh
         run: |
           $expected = ([xml](Get-Content Directory.Build.props)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
-          $exe = Join-Path (Get-Location) 'publish/vlcom-win-x64-portable/vlcom.exe'
+          $exe = Join-Path (Get-Location) "$env:OUT_DIR/vlcom.exe"
+          # One package serves 32-bit and 64-bit Windows, so the program must not be marked as x86.
+          $reader = [Reflection.PortableExecutable.PEReader]::new([IO.File]::OpenRead($exe))
+          $flags = $reader.PEHeaders.CorHeader.Flags
+          $reader.Dispose()
+          if ($flags.HasFlag([Reflection.PortableExecutable.CorFlags]::Requires32Bit)) { throw "vlcom.exe is not an AnyCPU program ($flags)" }
           $json = & $exe capabilities --json | ConvertFrom-Json
-          if (-not $json.ok) { throw 'capabilities zwrocilo ok=false' }
-          if ($json.tool -ne 'vlcom') { throw "Nieoczekiwane tool: $($json.tool)" }
-          if ($json.version -ne $expected) { throw "Wersja $($json.version) rozni sie od $expected" }
-          Write-Host "vlcom $($json.version): OK"
+          if (-not $json.ok) { throw 'capabilities returned ok=false' }
+          if ($json.tool -ne 'vlcom') { throw "Unexpected tool: $($json.tool)" }
+          if ($json.version -ne $expected) { throw "Version $($json.version) differs from $expected" }
+          Write-Host "vlcom $($json.version) (net48, AnyCPU): OK"
 
       - name: Stamp build
         shell: pwsh
-        run: Set-Content -Path 'publish/vlcom-win-x64-portable/BUILD.txt' -Value "test-$($env:GITHUB_SHA.Substring(0,7))-run-$($env:GITHUB_RUN_NUMBER)" -Encoding ascii
-
-      - name: Package
-        shell: pwsh
-        run: Compress-Archive -Path 'publish/vlcom-win-x64-portable/*' -DestinationPath 'vlcom-win-x64-portable.zip'
+        run: Set-Content -Path "$env:OUT_DIR/BUILD.txt" -Value "net48-$($env:GITHUB_SHA.Substring(0,7))-run-$($env:GITHUB_RUN_NUMBER)" -Encoding ascii
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: vlcom-win-x64-portable
-          path: vlcom-win-x64-portable.zip
+          name: vlcom-net48
+          path: ${{ env.OUT_DIR }}
           retention-days: 14

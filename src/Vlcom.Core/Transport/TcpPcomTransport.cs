@@ -28,7 +28,7 @@ public sealed class TcpPcomTransport : IPcomTransport
     private readonly PcomTransportOptions _options;
     private readonly SemaphoreSlim _gate = new(1, 1);
     private TcpClient? _client;
-    private NetworkStream? _stream;
+    private CancellableNetworkStream? _stream;
     private ushort _transactionId;
     private bool _disposed;
 
@@ -117,7 +117,7 @@ public sealed class TcpPcomTransport : IPcomTransport
 
         try
         {
-            NetworkStream stream = await EnsureConnectedAsync(token).ConfigureAwait(false);
+            CancellableNetworkStream stream = await EnsureConnectedAsync(token).ConfigureAwait(false);
 
             _transactionId = unchecked((ushort)(_transactionId + 1));
             byte[] request = new byte[HeaderLength + payload.Length];
@@ -173,26 +173,15 @@ public sealed class TcpPcomTransport : IPcomTransport
         }
     }
 
-    private async Task<NetworkStream> EnsureConnectedAsync(CancellationToken cancellationToken)
+    private async Task<CancellableNetworkStream> EnsureConnectedAsync(CancellationToken cancellationToken)
     {
         if (_stream is not null)
         {
             return _stream;
         }
 
-        var client = new TcpClient { NoDelay = true };
-        try
-        {
-            await client.ConnectAsync(_host, _port, cancellationToken).ConfigureAwait(false);
-        }
-        catch
-        {
-            client.Dispose();
-            throw;
-        }
-
-        _client = client;
-        _stream = client.GetStream();
+        _client = await TcpConnector.ConnectAsync(_host, _port, cancellationToken).ConfigureAwait(false);
+        _stream = new CancellableNetworkStream(_client.GetStream());
         return _stream;
     }
 
