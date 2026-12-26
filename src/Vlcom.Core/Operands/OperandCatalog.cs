@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using Vlcom.Core.Resources;
 
 namespace Vlcom.Core.Operands;
 
@@ -14,7 +15,6 @@ namespace Vlcom.Core.Operands;
 /// <param name="AsciiReadCode">PCOM ASCII read code.</param>
 /// <param name="BinaryTypeCode">Operand type code in the binary #77 command.</param>
 /// <param name="SafetyClass">Safety class.</param>
-/// <param name="Description">Human-readable description.</param>
 public sealed record OperandTypeInfo(
     OperandType Type,
     string Prefix,
@@ -25,9 +25,16 @@ public sealed record OperandTypeInfo(
     bool WordSwapped,
     string AsciiReadCode,
     int BinaryTypeCode,
-    OperandSafetyClass SafetyClass,
-    string Description)
+    OperandSafetyClass SafetyClass)
 {
+    /// <summary>Human-readable description in the active UI language.</summary>
+    /// <remarks>
+    /// [INTENT AND RATIONALE] Computed on every access (not stored in the record) so that the text follows the UI language
+    /// applied after the static catalog was created. A missing resource falls back to the mnemonic.
+    /// </remarks>
+    public string Description =>
+        CoreText.ResourceManager.GetString("Operand_Desc_" + Type, CultureInfo.CurrentUICulture) ?? Mnemonic;
+
     /// <summary>Type abbreviation for display, e.g. <c>MI</c> or <c>T.Current</c>.</summary>
     public string Mnemonic => Suffix.Length == 0 ? Prefix : Prefix + "." + Suffix;
 
@@ -52,23 +59,23 @@ public static class OperandCatalog
     /// <summary>All operand types.</summary>
     public static IReadOnlyList<OperandTypeInfo> All { get; } =
     [
-        new(OperandType.I, "I", "", OperandWidth.Bit, false, false, false, "RE", 9, OperandSafetyClass.ReadOnly, "Wejścia"),
-        new(OperandType.O, "O", "", OperandWidth.Bit, false, false, false, "RA", 10, OperandSafetyClass.Output, "Wyjścia"),
-        new(OperandType.MB, "MB", "", OperandWidth.Bit, false, false, false, "RB", 1, OperandSafetyClass.Memory, "Bity pamięci"),
-        new(OperandType.SB, "SB", "", OperandWidth.Bit, false, false, false, "GS", 2, OperandSafetyClass.System, "Bity systemowe"),
-        new(OperandType.MI, "MI", "", OperandWidth.Word16, true, false, false, "RW", 3, OperandSafetyClass.Memory, "Liczby 16 bit ze znakiem"),
-        new(OperandType.SI, "SI", "", OperandWidth.Word16, true, false, false, "GF", 4, OperandSafetyClass.System, "Liczby systemowe 16 bit"),
-        new(OperandType.ML, "ML", "", OperandWidth.DWord32, true, false, false, "RNL", 5, OperandSafetyClass.Memory, "Liczby długie 32 bit ze znakiem"),
-        new(OperandType.SL, "SL", "", OperandWidth.DWord32, true, false, false, "RNH", 6, OperandSafetyClass.System, "Systemowe liczby długie 32 bit"),
-        new(OperandType.DW, "DW", "", OperandWidth.DWord32, false, false, false, "RND", 16, OperandSafetyClass.Memory, "Podwójne słowa 32 bit bez znaku"),
-        new(OperandType.SDW, "SDW", "", OperandWidth.DWord32, false, false, false, "RNJ", 17, OperandSafetyClass.System, "Systemowe podwójne słowa 32 bit"),
-        new(OperandType.MF, "MF", "", OperandWidth.DWord32, false, true, true, "RNF", 7, OperandSafetyClass.Memory, "Liczby zmiennoprzecinkowe 32 bit"),
-        new(OperandType.TimerCurrent, "T", "Current", OperandWidth.DWord32, false, false, false, "GT", 20, OperandSafetyClass.Memory, "Wartość bieżąca timera (10 ms)"),
-        new(OperandType.TimerPreset, "T", "Preset", OperandWidth.DWord32, false, false, false, "GP", 21, OperandSafetyClass.Memory, "Wartość zadana timera (10 ms)"),
-        new(OperandType.TimerBit, "T", "", OperandWidth.Bit, false, false, false, "RT", 11, OperandSafetyClass.ReadOnly, "Bit timera"),
-        new(OperandType.CounterCurrent, "C", "Current", OperandWidth.Word16, false, false, false, "GX", 18, OperandSafetyClass.Memory, "Wartość bieżąca licznika"),
-        new(OperandType.CounterPreset, "C", "Preset", OperandWidth.Word16, false, false, false, "GY", 19, OperandSafetyClass.Memory, "Wartość zadana licznika"),
-        new(OperandType.CounterBit, "C", "", OperandWidth.Bit, false, false, false, "RM", 12, OperandSafetyClass.ReadOnly, "Bit licznika"),
+        new(OperandType.I, "I", "", OperandWidth.Bit, false, false, false, "RE", 9, OperandSafetyClass.ReadOnly),
+        new(OperandType.O, "O", "", OperandWidth.Bit, false, false, false, "RA", 10, OperandSafetyClass.Output),
+        new(OperandType.MB, "MB", "", OperandWidth.Bit, false, false, false, "RB", 1, OperandSafetyClass.Memory),
+        new(OperandType.SB, "SB", "", OperandWidth.Bit, false, false, false, "GS", 2, OperandSafetyClass.System),
+        new(OperandType.MI, "MI", "", OperandWidth.Word16, true, false, false, "RW", 3, OperandSafetyClass.Memory),
+        new(OperandType.SI, "SI", "", OperandWidth.Word16, true, false, false, "GF", 4, OperandSafetyClass.System),
+        new(OperandType.ML, "ML", "", OperandWidth.DWord32, true, false, false, "RNL", 5, OperandSafetyClass.Memory),
+        new(OperandType.SL, "SL", "", OperandWidth.DWord32, true, false, false, "RNH", 6, OperandSafetyClass.System),
+        new(OperandType.DW, "DW", "", OperandWidth.DWord32, false, false, false, "RND", 16, OperandSafetyClass.Memory),
+        new(OperandType.SDW, "SDW", "", OperandWidth.DWord32, false, false, false, "RNJ", 17, OperandSafetyClass.System),
+        new(OperandType.MF, "MF", "", OperandWidth.DWord32, false, true, true, "RNF", 7, OperandSafetyClass.Memory),
+        new(OperandType.TimerCurrent, "T", "Current", OperandWidth.DWord32, false, false, false, "GT", 20, OperandSafetyClass.Memory),
+        new(OperandType.TimerPreset, "T", "Preset", OperandWidth.DWord32, false, false, false, "GP", 21, OperandSafetyClass.Memory),
+        new(OperandType.TimerBit, "T", "", OperandWidth.Bit, false, false, false, "RT", 11, OperandSafetyClass.ReadOnly),
+        new(OperandType.CounterCurrent, "C", "Current", OperandWidth.Word16, false, false, false, "GX", 18, OperandSafetyClass.Memory),
+        new(OperandType.CounterPreset, "C", "Preset", OperandWidth.Word16, false, false, false, "GY", 19, OperandSafetyClass.Memory),
+        new(OperandType.CounterBit, "C", "", OperandWidth.Bit, false, false, false, "RM", 12, OperandSafetyClass.ReadOnly),
     ];
 
     private static readonly Dictionary<OperandType, OperandTypeInfo> ByType = All.ToDictionary(info => info.Type);
@@ -78,7 +85,7 @@ public static class OperandCatalog
     public static OperandTypeInfo Get(OperandType type) =>
         ByType.TryGetValue(type, out OperandTypeInfo? info)
             ? info
-            : throw new ArgumentOutOfRangeException(nameof(type), type, "Nieznany typ operandu.");
+            : throw new ArgumentOutOfRangeException(nameof(type), type, CoreText.Operand_UnknownType);
 
     /// <summary>Finds a type by prefix and suffix (case-insensitive).</summary>
     /// <param name="prefix">Prefix, e.g. <c>MI</c>, <c>T</c>.</param>

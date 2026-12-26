@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Language_Unsupported" xml:space="preserve"><value>Unsupported language '{0}'. Supported languages: {1}.</value></data>
+
+  <data name="Severity_Error" xml:space="preserve"><value>ERROR</value></data>
+  <data name="Severity_Warning" xml:space="preserve"><value>WARNING</value></data>
+  <data name="Severity_Info" xml:space="preserve"><value>INFO</value></data>
+
+  <data name="Client_WidthMismatch" xml:space="preserve"><value>Type {0} has width {1}, but the method handles {2}.</value></data>
+
+  <data name="Protocol_FrameTooShort" xml:space="preserve"><value>The response has {0} characters, the minimum is {1}.</value></data>
+  <data name="Protocol_BadFrameStart" xml:space="preserve"><value>The response does not start with the '/' character.</value></data>
+  <data name="Protocol_DeviceError" xml:space="preserve"><value>The controller returned an error frame (code {0}); the error frame format is not confirmed on a controller.</value></data>
+  <data name="Protocol_UnexpectedStatus" xml:space="preserve"><value>Unexpected response status character '{0}' (expected 'A').</value></data>
+  <data name="Protocol_BadChecksum" xml:space="preserve"><value>Bad response checksum: received {0}, computed {1}.</value></data>
+  <data name="Protocol_UnitIdMismatch" xml:space="preserve"><value>The Unit ID in the response ({0}) differs from the expected one ({1}).</value></data>
+  <data name="Protocol_CommandMismatch" xml:space="preserve"><value>The command code in the response ({0}) differs from the expected one ({1}).</value></data>
+  <data name="Protocol_BadBit" xml:space="preserve"><value>Invalid bit character '{0}' at position {1}.</value></data>
+  <data name="Protocol_BadDataLength" xml:space="preserve"><value>The response data has {0} characters, expected {1}.</value></data>
+  <data name="Protocol_BadHex" xml:space="preserve"><value>Invalid hexadecimal digits '{0}'.</value></data>
+  <data name="Protocol_HeaderMismatch" xml:space="preserve"><value>The TCP response header (bytes 0-3) differs from the request header; the response was rejected.</value></data>
+  <data name="Protocol_SerialFrameTooLong" xml:space="preserve"><value>The serial frame exceeds the allowed length.</value></data>
+
+  <data name="Clock_BadLength" xml:space="preserve"><value>The clock response has {0} characters, expected {1}.</value></data>
+  <data name="Clock_BadBcd" xml:space="preserve"><value>Clock field {0} ('{1}') is not a valid BCD value.</value></data>
+  <data name="Clock_OutOfRange" xml:space="preserve"><value>The clock response '{0}' contains values out of range.</value></data>
+
+  <data name="Operand_UnknownWidth" xml:space="preserve"><value>Unknown operand width.</value></data>
+  <data name="Operand_UnknownType" xml:space="preserve"><value>Unknown operand type.</value></data>
+  <data name="Operand_Desc_I" xml:space="preserve"><value>Inputs</value></data>
+  <data name="Operand_Desc_O" xml:space="preserve"><value>Outputs</value></data>
+  <data name="Operand_Desc_MB" xml:space="preserve"><value>Memory bits</value></data>
+  <data name="Operand_Desc_SB" xml:space="preserve"><value>System bits</value></data>
+  <data name="Operand_Desc_MI" xml:space="preserve"><value>Signed 16-bit integers</value></data>
+  <data name="Operand_Desc_SI" xml:space="preserve"><value>System 16-bit integers</value></data>
+  <data name="Operand_Desc_ML" xml:space="preserve"><value>Signed 32-bit long integers</value></data>
+  <data name="Operand_Desc_SL" xml:space="preserve"><value>System 32-bit long integers</value></data>
+  <data name="Operand_Desc_DW" xml:space="preserve"><value>Unsigned 32-bit double words</value></data>
+  <data name="Operand_Desc_SDW" xml:space="preserve"><value>System 32-bit double words</value></data>
+  <data name="Operand_Desc_MF" xml:space="preserve"><value>32-bit floating-point numbers</value></data>
+  <data name="Operand_Desc_TimerCurrent" xml:space="preserve"><value>Timer current value (10 ms)</value></data>
+  <data name="Operand_Desc_TimerPreset" xml:space="preserve"><value>Timer preset value (10 ms)</value></data>
+  <data name="Operand_Desc_TimerBit" xml:space="preserve"><value>Timer bit</value></data>
+  <data name="Operand_Desc_CounterCurrent" xml:space="preserve"><value>Counter current value</value></data>
+  <data name="Operand_Desc_CounterPreset" xml:space="preserve"><value>Counter preset value</value></data>
+  <data name="Operand_Desc_CounterBit" xml:space="preserve"><value>Counter bit</value></data>
+
+  <data name="Address_Empty" xml:space="preserve"><value>Empty operand address.</value></data>
+  <data name="Address_Invalid" xml:space="preserve"><value>Invalid operand address '{0}'. Expected e.g. MI10, MI 10, MI10..19, MI10:10, T5, T5.Current.</value></data>
+  <data name="Address_SuffixNotAllowed" xml:space="preserve"><value>Address '{0}': the suffix '.{1}' is not allowed for type {2}.</value></data>
+  <data name="Address_UnknownType" xml:space="preserve"><value>Address '{0}': unknown operand type '{1}'. Allowed: {2}.</value></data>
+  <data name="Address_NumberOutOfRange" xml:space="preserve"><value>Address '{0}': number out of range 0-{1}.</value></data>
+  <data name="Address_RangeEnd" xml:space="preserve"><value>Address '{0}': the end of the range must be a number not smaller than the start.</value></data>
+  <data name="Address_CountMin" xml:space="preserve"><value>Address '{0}': the count must be a number of at least 1.</value></data>
+  <data name="Address_RangeExceeds" xml:space="preserve"><value>Address '{0}': the range exceeds 0-{1}.</value></data>
+
+  <data name="Target_Required" xml:space="preserve"><value>Specify a target: --target &lt;name&gt;, --host &lt;address&gt; or --serial &lt;port&gt;.</value></data>
+  <data name="Target_Exclusive" xml:space="preserve"><value>The options --target, --host and --serial are mutually exclusive.</value></data>
+  <data name="Target_PortBaudWithTarget" xml:space="preserve"><value>The options --port and --baud cannot be combined with --target (the address and speed come from the configuration).</value></data>
+  <data name="Target_Unknown" xml:space="preserve"><value>Unknown target '{0}'. Known targets: {1}.</value></data>
+  <data name="Target_NoneConfigured" xml:space="preserve"><value>no targets in the configuration</value></data>
+  <data name="Target_BaudOnlySerial" xml:space="preserve"><value>The --baud option applies only to --serial.</value></data>
+  <data name="Target_PortOnlyHost" xml:space="preserve"><value>The --port option applies only to --host.</value></data>
+  <data name="Target_OutOfRange" xml:space="preserve"><value>Option {0}: value {1} is out of range {2}-{3}.</value></data>
+  <data name="Target_NoSerialPort" xml:space="preserve"><value>The target has no serial port.</value></data>
+
+  <data name="Config_KeyPrefix" xml:space="preserve"><value>Configuration, key '{0}': {1}</value></data>
+  <data name="Config_DuplicateName" xml:space="preserve"><value>Target name '{0}' occurs more than once.</value></data>
+  <data name="Config_MissingName" xml:space="preserve"><value>The target name is missing.</value></data>
+  <data name="Config_UnknownTransport" xml:space="preserve"><value>Unknown transport '{0}'. Allowed: tcp, serial.</value></data>
+  <data name="Config_TcpNeedsHost" xml:space="preserve"><value>Target '{0}' (tcp) requires the Host field.</value></data>
+  <data name="Config_SerialNeedsPort" xml:space="preserve"><value>Target '{0}' (serial) requires the SerialPort field.</value></data>
+  <data name="Config_UnknownParity" xml:space="preserve"><value>Unknown parity '{0}'. Allowed: None, Even, Odd, Mark, Space.</value></data>
+  <data name="Config_IntRange" xml:space="preserve"><value>The value '{0}' must be an integer in the range {1}-{2}.</value></data>
+  <data name="Config_BoolValue" xml:space="preserve"><value>The value '{0}' must be true or false.</value></data>
+
+  <data name="Safety_UnknownOperation" xml:space="preserve"><value>Unknown kind of operation; denied by default.</value></data>
+  <data name="Safety_AdHoc" xml:space="preserve"><value>A target given ad hoc (--host/--serial) never permits writes or control; use a target from the configuration.</value></data>
+  <data name="Safety_NoAllowWriteFlag" xml:space="preserve"><value>The --allow-write flag is missing.</value></data>
+  <data name="Safety_TargetNoWrite" xml:space="preserve"><value>Target '{0}' does not have AllowWrite: true in the configuration.</value></data>
+  <data name="Safety_NeedsAllowControl" xml:space="preserve"><value>Control and system areas require the --allow-control flag.</value></data>
+  <data name="Safety_TargetNoControl" xml:space="preserve"><value>Target '{0}' does not have AllowControl: true in the configuration.</value></data>
+  <data name="Safety_InitConfirm" xml:space="preserve"><value>Initialization requires --confirm-init with the exact target name '{0}'.</value></data>
+
+  <data name="Transport_FrameTooLarge" xml:space="preserve"><value>The frame exceeds 65535 bytes.</value></data>
+  <data name="Transport_Timeout" xml:space="preserve"><value>The timeout of {0} ms elapsed ({1}).</value></data>
+  <data name="Transport_TcpError" xml:space="preserve"><value>Communication error with {0}: {1}</value></data>
+  <data name="Transport_SerialError" xml:space="preserve"><value>Serial port error {0}: {1}</value></data>
+  <data name="Transport_SerialBinaryUnsupported" xml:space="preserve"><value>Binary frames over a serial port are not supported in stage E0.</value></data>
+  <data name="Transport_SerialEndOfStream" xml:space="preserve"><value>The serial port returned end of stream.</value></data>
+</root>

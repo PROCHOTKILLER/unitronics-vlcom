@@ -1,3 +1,4 @@
+using Vlcom.Cli.Resources;
 using Vlcom.Core.Ascii;
 using Vlcom.Core.Configuration;
 using Vlcom.Core.Operands;
@@ -47,10 +48,10 @@ internal static class ErrorReporter
                 result.Fail(ExitCodes.Protocol, protocol.IssueCode, protocol.Message);
                 break;
             case OperationCanceledException:
-                result.Fail(ExitCodes.Communication, ToolIssueCodes.CommError, "Operacja została przerwana.");
+                result.Fail(ExitCodes.Communication, ToolIssueCodes.CommError, CliText.Cli_Cancelled);
                 break;
             default:
-                result.Fail(ExitCodes.Usage, ToolIssueCodes.ConfigInvalid, "Nie można wczytać konfiguracji: " + ex.Message);
+                result.Fail(ExitCodes.Usage, ToolIssueCodes.ConfigInvalid, TextFormat.Format(CliText.Cli_ConfigLoad, ex.Message));
                 break;
         }
 

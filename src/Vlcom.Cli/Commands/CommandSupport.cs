@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using System.Text.Json.Nodes;
+using Vlcom.Cli.Resources;
 using Vlcom.Core.Configuration;
 using Vlcom.Core.Operands;
 using Vlcom.Core.Transport;
@@ -34,7 +35,7 @@ internal static class CommandSupport
         IPcomTransport transport;
         if (target.Transport == PcomTransportKind.Tcp)
         {
-            string host = target.Host ?? throw new UsageException("Cel TCP nie ma adresu hosta.");
+            string host = target.Host ?? throw new UsageException(CliText.Cli_NoHost);
             transport = new TcpPcomTransport(host, target.Port, target.ToTransportOptions());
         }
         else

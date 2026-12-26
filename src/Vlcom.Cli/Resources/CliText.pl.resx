@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Help_Text" xml:space="preserve"><value>vlcom - klient PCOM dla sterowników Unitronics Vision/Samba (etap E0: tylko odczyt)
+
+Użycie:
+  vlcom &lt;polecenie&gt; [argumenty] [opcje]
+
+Polecenia:
+  capabilities               lista poleceń i operandów oraz ich status (bez połączenia)
+  targets                    cele z konfiguracji (appsettings.json, appsettings.Local.json, VLCOM__*)
+  id                         identyfikacja sterownika (polecenie ID, niepotwierdzone na sprzęcie)
+  read &lt;adres&gt; [&lt;adres&gt;...]  odczyt operandów, np. MI10:5  MB0..15  MF2  T5.Current
+  clock                      odczyt zegara sterownika (RC)
+
+Wybór celu (dokładnie jedna z opcji):
+  --target &lt;nazwa&gt;           cel z konfiguracji (dopuszcza --unit i --timeout)
+  --host &lt;adres&gt; [--port N]  cel ad hoc TCP (domyślnie port 20256), tylko odczyt
+  --serial &lt;port&gt; [--baud N] cel ad hoc na porcie szeregowym (domyślnie 57600), tylko odczyt
+
+Opcje:
+  --unit &lt;n&gt;                 UnitID sterownika (0-255)
+  --timeout &lt;ms&gt;             limit czasu jednej próby
+  --json                     wynik jako koperta JSON na stdout
+  --dry-run                  pokaż ramki odczytu bez wysyłania
+  --trace                    wypisz ramki TX/RX na stderr
+  --lang &lt;en|de|pl&gt;          język komunikatów (domyślnie: zmienna środowiskowa VLCOM_LANG, potem język systemu, potem en)
+  -h, --help                 ta pomoc
+
+Kody wyjścia: 0 sukces, 1 błędne użycie, 2 błąd komunikacji, 3 błąd protokołu lub sterownika, 4 blokada polityki.
+
+Przykłady:
+  vlcom capabilities --json
+  vlcom id --target sim --trace
+  vlcom read MI10:5 MB0..15 MF2 --target sim
+  vlcom read MI0 --host 127.0.0.1 --dry-run
+  vlcom --lang de capabilities</value></data>
+
+  <data name="Cli_NoCommand" xml:space="preserve"><value>Brak polecenia. Użyj: vlcom --help.</value></data>
+  <data name="Cli_UnknownCommand" xml:space="preserve"><value>Nieznane polecenie '{0}'. Użyj: vlcom --help.</value></data>
+  <data name="Cli_UnknownOption" xml:space="preserve"><value>Nieznana opcja --{0}. Użyj: vlcom --help.</value></data>
+  <data name="Cli_OptionNeedsValue" xml:space="preserve"><value>Opcja --{0} wymaga wartości.</value></data>
+  <data name="Cli_OptionRepeated" xml:space="preserve"><value>Opcja --{0} została podana więcej niż raz.</value></data>
+  <data name="Cli_NotInteger" xml:space="preserve"><value>Opcja --{0}: '{1}' nie jest liczbą całkowitą.</value></data>
+  <data name="Cli_NoHost" xml:space="preserve"><value>Cel TCP nie ma adresu hosta.</value></data>
+  <data name="Cli_Cancelled" xml:space="preserve"><value>Operacja została przerwana.</value></data>
+  <data name="Cli_ConfigLoad" xml:space="preserve"><value>Nie można wczytać konfiguracji: {0}</value></data>
+  <data name="Cli_DryRunNothingSent" xml:space="preserve"><value>Tryb --dry-run, nic nie wysłano.</value></data>
+  <data name="Cli_DryRunFrame" xml:space="preserve"><value>Tryb --dry-run, nic nie wysłano. Ramka: {0}</value></data>
+
+  <data name="Clock_Reading" xml:space="preserve"><value>Zegar sterownika: {0} (kod dnia tygodnia {1}, surowo {2})</value></data>
+
+  <data name="Id_UnverifiedWarning" xml:space="preserve"><value>Polecenie ID nie występuje w dokumentacji producenta; format odpowiedzi pochodzi z obserwacji.</value></data>
+  <data name="Id_Raw" xml:space="preserve"><value>Surowa odpowiedź: {0}</value></data>
+  <data name="Id_UnknownModel" xml:space="preserve"><value>Model nieznany tablicy narzędzia; pokazano wyłącznie dane surowe.</value></data>
+  <data name="Id_Model" xml:space="preserve"><value>Model: {0} ({1}), rewizja: {2}</value></data>
+  <data name="Id_NoName" xml:space="preserve"><value>bez nazwy</value></data>
+  <data name="Id_Firmware" xml:space="preserve"><value>Firmware {0}: {1}.{2}.{3}</value></data>
+
+  <data name="Read_NeedAddress" xml:space="preserve"><value>Podaj co najmniej jeden adres operandu, np. MI10:5.</value></data>
+  <data name="Read_Col_Operand" xml:space="preserve"><value>Operand</value></data>
+  <data name="Read_Col_Value" xml:space="preserve"><value>Wartość</value></data>
+  <data name="Read_Col_Raw" xml:space="preserve"><value>Surowo</value></data>
+  <data name="Read_Count" xml:space="preserve"><value>Odczytano wartości: {0}</value></data>
+
+  <data name="Targets_None" xml:space="preserve"><value>Brak celów w konfiguracji. Dodaj sekcję Targets w appsettings.Local.json albo użyj --host / --serial.</value></data>
+  <data name="Targets_Col_Target" xml:space="preserve"><value>Cel</value></data>
+  <data name="Targets_Col_Transport" xml:space="preserve"><value>Transport</value></data>
+  <data name="Targets_Col_Address" xml:space="preserve"><value>Adres</value></data>
+  <data name="Targets_Col_UnitId" xml:space="preserve"><value>UnitId</value></data>
+  <data name="Targets_Col_Write" xml:space="preserve"><value>Zapis</value></data>
+  <data name="Targets_Col_Control" xml:space="preserve"><value>Sterowanie</value></data>
+  <data name="Common_Yes" xml:space="preserve"><value>tak</value></data>
+  <data name="Common_No" xml:space="preserve"><value>nie</value></data>
+
+  <data name="Cap_CommandsHeading" xml:space="preserve"><value>Polecenia:</value></data>
+  <data name="Cap_Col_Command" xml:space="preserve"><value>Polecenie</value></data>
+  <data name="Cap_Col_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Cap_Col_Stage" xml:space="preserve"><value>Etap</value></data>
+  <data name="Cap_Col_Notes" xml:space="preserve"><value>Uwagi</value></data>
+  <data name="Cap_OperandsHeading" xml:space="preserve"><value>Operandy (odczyt ASCII: implemented; odczyt binarny E1 i zapis E2: planned):</value></data>
+  <data name="Cap_Col_Operand" xml:space="preserve"><value>Operand</value></data>
+  <data name="Cap_Col_Bits" xml:space="preserve"><value>Bity</value></data>
+  <data name="Cap_Col_AsciiCode" xml:space="preserve"><value>Kod ASCII</value></data>
+  <data name="Cap_Col_BinaryCode" xml:space="preserve"><value>Kod #77</value></data>
+  <data name="Cap_Col_Class" xml:space="preserve"><value>Klasa</value></data>
+
+  <data name="Cap_Note_Capabilities" xml:space="preserve"><value>Lista poleceń i operandów; bez połączenia.</value></data>
+  <data name="Cap_Note_Targets" xml:space="preserve"><value>Cele z konfiguracji; bez połączenia.</value></data>
+  <data name="Cap_Note_Id" xml:space="preserve"><value>Polecenie ID spoza dokumentacji producenta; tablica modeli niepełna.</value></data>
+  <data name="Cap_Note_Read" xml:space="preserve"><value>Odczyt operandów PCOM ASCII; długie zakresy dzielone na zapytania.</value></data>
+  <data name="Cap_Note_Clock" xml:space="preserve"><value>Odczyt zegara RC; kodowanie BCD potwierdzone na sterowniku Vision.</value></data>
+  <data name="Cap_Note_Watch" xml:space="preserve"><value>Cykliczny odczyt (CSV/JSONL).</value></data>
+  <data name="Cap_Note_Write" xml:space="preserve"><value>Zapis operandów z polityką bezpieczeństwa i dziennikiem audytowym.</value></data>
+  <data name="Cap_Note_ClockSet" xml:space="preserve"><value>Zapis zegara.</value></data>
+  <data name="Cap_Note_Run" xml:space="preserve"><value>Sterowanie RUN (CCR, niepotwierdzone).</value></data>
+  <data name="Cap_Note_Stop" xml:space="preserve"><value>Sterowanie STOP (CCS, niepotwierdzone).</value></data>
+  <data name="Cap_Note_Reset" xml:space="preserve"><value>Sterowanie RESET (CCE, niepotwierdzone).</value></data>
+  <data name="Cap_Note_Init" xml:space="preserve"><value>Inicjalizacja (CCI, niepotwierdzone); wymaga potwierdzenia nazwą celu.</value></data>
+  <data name="Cap_Note_DtRead" xml:space="preserve"><value>Odczyt Data Tables.</value></data>
+  <data name="Cap_Note_DtWrite" xml:space="preserve"><value>Zapis Data Tables.</value></data>
+  <data name="Cap_Note_SdList" xml:space="preserve"><value>Lista plików karty SD (protokół niepubliczny).</value></data>
+  <data name="Cap_Note_SdGet" xml:space="preserve"><value>Pobranie pliku z karty SD (protokół niepubliczny).</value></data>
+</root>

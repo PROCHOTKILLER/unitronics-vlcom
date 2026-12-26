@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Language_Unsupported" xml:space="preserve"><value>Nieobsługiwany język '{0}'. Obsługiwane języki: {1}.</value></data>
+
+  <data name="Severity_Error" xml:space="preserve"><value>BŁĄD</value></data>
+  <data name="Severity_Warning" xml:space="preserve"><value>OSTRZEŻENIE</value></data>
+  <data name="Severity_Info" xml:space="preserve"><value>INFO</value></data>
+
+  <data name="Client_WidthMismatch" xml:space="preserve"><value>Typ {0} ma szerokość {1}, a metoda obsługuje {2}.</value></data>
+
+  <data name="Protocol_FrameTooShort" xml:space="preserve"><value>Odpowiedź ma {0} znaków, minimum to {1}.</value></data>
+  <data name="Protocol_BadFrameStart" xml:space="preserve"><value>Odpowiedź nie zaczyna się od znaku '/'.</value></data>
+  <data name="Protocol_DeviceError" xml:space="preserve"><value>Sterownik zwrócił ramkę błędu (kod {0}); format ramki błędu jest niepotwierdzony na sterowniku.</value></data>
+  <data name="Protocol_UnexpectedStatus" xml:space="preserve"><value>Nieoczekiwany znak statusu odpowiedzi '{0}' (oczekiwano 'A').</value></data>
+  <data name="Protocol_BadChecksum" xml:space="preserve"><value>Zła suma kontrolna odpowiedzi: otrzymano {0}, obliczono {1}.</value></data>
+  <data name="Protocol_UnitIdMismatch" xml:space="preserve"><value>UnitID w odpowiedzi ({0}) różni się od oczekiwanego ({1}).</value></data>
+  <data name="Protocol_CommandMismatch" xml:space="preserve"><value>Kod polecenia w odpowiedzi ({0}) różni się od oczekiwanego ({1}).</value></data>
+  <data name="Protocol_BadBit" xml:space="preserve"><value>Niepoprawny znak bitu '{0}' na pozycji {1}.</value></data>
+  <data name="Protocol_BadDataLength" xml:space="preserve"><value>Dane odpowiedzi mają {0} znaków, oczekiwano {1}.</value></data>
+  <data name="Protocol_BadHex" xml:space="preserve"><value>Niepoprawne cyfry szesnastkowe '{0}'.</value></data>
+  <data name="Protocol_HeaderMismatch" xml:space="preserve"><value>Nagłówek odpowiedzi TCP (bajty 0-3) różni się od nagłówka zapytania; odpowiedź odrzucona.</value></data>
+  <data name="Protocol_SerialFrameTooLong" xml:space="preserve"><value>Ramka szeregowa przekracza dozwoloną długość.</value></data>
+
+  <data name="Clock_BadLength" xml:space="preserve"><value>Odpowiedź zegara ma {0} znaków, oczekiwano {1}.</value></data>
+  <data name="Clock_BadBcd" xml:space="preserve"><value>Pole zegara {0} ('{1}') nie jest poprawnym zapisem BCD.</value></data>
+  <data name="Clock_OutOfRange" xml:space="preserve"><value>Odpowiedź zegara '{0}' zawiera wartości poza zakresem.</value></data>
+
+  <data name="Operand_UnknownWidth" xml:space="preserve"><value>Nieznana szerokość operandu.</value></data>
+  <data name="Operand_UnknownType" xml:space="preserve"><value>Nieznany typ operandu.</value></data>
+  <data name="Operand_Desc_I" xml:space="preserve"><value>Wejścia</value></data>
+  <data name="Operand_Desc_O" xml:space="preserve"><value>Wyjścia</value></data>
+  <data name="Operand_Desc_MB" xml:space="preserve"><value>Bity pamięci</value></data>
+  <data name="Operand_Desc_SB" xml:space="preserve"><value>Bity systemowe</value></data>
+  <data name="Operand_Desc_MI" xml:space="preserve"><value>Liczby 16 bit ze znakiem</value></data>
+  <data name="Operand_Desc_SI" xml:space="preserve"><value>Liczby systemowe 16 bit</value></data>
+  <data name="Operand_Desc_ML" xml:space="preserve"><value>Liczby długie 32 bit ze znakiem</value></data>
+  <data name="Operand_Desc_SL" xml:space="preserve"><value>Systemowe liczby długie 32 bit</value></data>
+  <data name="Operand_Desc_DW" xml:space="preserve"><value>Podwójne słowa 32 bit bez znaku</value></data>
+  <data name="Operand_Desc_SDW" xml:space="preserve"><value>Systemowe podwójne słowa 32 bit</value></data>
+  <data name="Operand_Desc_MF" xml:space="preserve"><value>Liczby zmiennoprzecinkowe 32 bit</value></data>
+  <data name="Operand_Desc_TimerCurrent" xml:space="preserve"><value>Wartość bieżąca timera (10 ms)</value></data>
+  <data name="Operand_Desc_TimerPreset" xml:space="preserve"><value>Wartość zadana timera (10 ms)</value></data>
+  <data name="Operand_Desc_TimerBit" xml:space="preserve"><value>Bit timera</value></data>
+  <data name="Operand_Desc_CounterCurrent" xml:space="preserve"><value>Wartość bieżąca licznika</value></data>
+  <data name="Operand_Desc_CounterPreset" xml:space="preserve"><value>Wartość zadana licznika</value></data>
+  <data name="Operand_Desc_CounterBit" xml:space="preserve"><value>Bit licznika</value></data>
+
+  <data name="Address_Empty" xml:space="preserve"><value>Pusty adres operandu.</value></data>
+  <data name="Address_Invalid" xml:space="preserve"><value>Niepoprawny adres operandu '{0}'. Oczekiwano np. MI10, MI 10, MI10..19, MI10:10, T5, T5.Current.</value></data>
+  <data name="Address_SuffixNotAllowed" xml:space="preserve"><value>Adres '{0}': przyrostek '.{1}' jest niedozwolony dla typu {2}.</value></data>
+  <data name="Address_UnknownType" xml:space="preserve"><value>Adres '{0}': nieznany typ operandu '{1}'. Dozwolone: {2}.</value></data>
+  <data name="Address_NumberOutOfRange" xml:space="preserve"><value>Adres '{0}': numer poza zakresem 0-{1}.</value></data>
+  <data name="Address_RangeEnd" xml:space="preserve"><value>Adres '{0}': koniec zakresu musi być liczbą nie mniejszą niż początek.</value></data>
+  <data name="Address_CountMin" xml:space="preserve"><value>Adres '{0}': liczność musi być liczbą co najmniej 1.</value></data>
+  <data name="Address_RangeExceeds" xml:space="preserve"><value>Adres '{0}': zakres wykracza poza 0-{1}.</value></data>
+
+  <data name="Target_Required" xml:space="preserve"><value>Podaj cel: --target &lt;nazwa&gt;, --host &lt;adres&gt; albo --serial &lt;port&gt;.</value></data>
+  <data name="Target_Exclusive" xml:space="preserve"><value>Opcje --target, --host i --serial wykluczają się wzajemnie.</value></data>
+  <data name="Target_PortBaudWithTarget" xml:space="preserve"><value>Opcje --port i --baud nie łączą się z --target (adres i prędkość pochodzą z konfiguracji).</value></data>
+  <data name="Target_Unknown" xml:space="preserve"><value>Nieznany cel '{0}'. Znane cele: {1}.</value></data>
+  <data name="Target_NoneConfigured" xml:space="preserve"><value>brak celów w konfiguracji</value></data>
+  <data name="Target_BaudOnlySerial" xml:space="preserve"><value>Opcja --baud dotyczy tylko --serial.</value></data>
+  <data name="Target_PortOnlyHost" xml:space="preserve"><value>Opcja --port dotyczy tylko --host.</value></data>
+  <data name="Target_OutOfRange" xml:space="preserve"><value>Opcja {0}: wartość {1} poza zakresem {2}-{3}.</value></data>
+  <data name="Target_NoSerialPort" xml:space="preserve"><value>Cel nie ma portu szeregowego.</value></data>
+
+  <data name="Config_KeyPrefix" xml:space="preserve"><value>Konfiguracja, klucz '{0}': {1}</value></data>
+  <data name="Config_DuplicateName" xml:space="preserve"><value>Nazwa celu '{0}' występuje więcej niż raz.</value></data>
+  <data name="Config_MissingName" xml:space="preserve"><value>Brak nazwy celu.</value></data>
+  <data name="Config_UnknownTransport" xml:space="preserve"><value>Nieznany transport '{0}'. Dozwolone: tcp, serial.</value></data>
+  <data name="Config_TcpNeedsHost" xml:space="preserve"><value>Cel '{0}' (tcp) wymaga pola Host.</value></data>
+  <data name="Config_SerialNeedsPort" xml:space="preserve"><value>Cel '{0}' (serial) wymaga pola SerialPort.</value></data>
+  <data name="Config_UnknownParity" xml:space="preserve"><value>Nieznana parzystość '{0}'. Dozwolone: None, Even, Odd, Mark, Space.</value></data>
+  <data name="Config_IntRange" xml:space="preserve"><value>Wartość '{0}' musi być liczbą całkowitą z zakresu {1}-{2}.</value></data>
+  <data name="Config_BoolValue" xml:space="preserve"><value>Wartość '{0}' musi być true albo false.</value></data>
+
+  <data name="Safety_UnknownOperation" xml:space="preserve"><value>Nieznany rodzaj operacji; domyślnie odmowa.</value></data>
+  <data name="Safety_AdHoc" xml:space="preserve"><value>Cel podany ad hoc (--host/--serial) nigdy nie dopuszcza zapisu ani sterowania; użyj celu z konfiguracji.</value></data>
+  <data name="Safety_NoAllowWriteFlag" xml:space="preserve"><value>Brak flagi --allow-write.</value></data>
+  <data name="Safety_TargetNoWrite" xml:space="preserve"><value>Cel '{0}' nie ma AllowWrite: true w konfiguracji.</value></data>
+  <data name="Safety_NeedsAllowControl" xml:space="preserve"><value>Sterowanie i obszary systemowe wymagają flagi --allow-control.</value></data>
+  <data name="Safety_TargetNoControl" xml:space="preserve"><value>Cel '{0}' nie ma AllowControl: true w konfiguracji.</value></data>
+  <data name="Safety_InitConfirm" xml:space="preserve"><value>Inicjalizacja wymaga --confirm-init z dokładną nazwą celu '{0}'.</value></data>
+
+  <data name="Transport_FrameTooLarge" xml:space="preserve"><value>Ramka przekracza 65535 bajtów.</value></data>
+  <data name="Transport_Timeout" xml:space="preserve"><value>Upłynął limit czasu {0} ms ({1}).</value></data>
+  <data name="Transport_TcpError" xml:space="preserve"><value>Błąd komunikacji z {0}: {1}</value></data>
+  <data name="Transport_SerialError" xml:space="preserve"><value>Błąd portu szeregowego {0}: {1}</value></data>
+  <data name="Transport_SerialBinaryUnsupported" xml:space="preserve"><value>Ramki binarne po porcie szeregowym nie są obsługiwane w etapie E0.</value></data>
+  <data name="Transport_SerialEndOfStream" xml:space="preserve"><value>Port szeregowy zwrócił koniec strumienia.</value></data>
+</root>

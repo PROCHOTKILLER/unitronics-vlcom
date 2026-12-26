@@ -1,4 +1,5 @@
 using System.Globalization;
+using Vlcom.Core.Resources;
 
 namespace Vlcom.Core.Ascii;
 
@@ -29,7 +30,7 @@ public static class PcomClockDecoder
         {
             throw new PcomProtocolException(
                 PcomProtocolErrorKind.BadData,
-                $"Odpowiedź zegara ma {data.Length.ToString(CultureInfo.InvariantCulture)} znaków, oczekiwano {(FieldCount * 2).ToString(CultureInfo.InvariantCulture)}.");
+                TextFormat.Format(CoreText.Clock_BadLength, data.Length, FieldCount * 2));
         }
 
         var fields = new int[FieldCount];
@@ -40,7 +41,7 @@ public static class PcomClockDecoder
             {
                 throw new PcomProtocolException(
                     PcomProtocolErrorKind.BadData,
-                    $"Pole zegara {(i + 1).ToString(CultureInfo.InvariantCulture)} ('{data.AsSpan(i * 2, 2)}') nie jest poprawnym zapisem BCD.");
+                    TextFormat.Format(CoreText.Clock_BadBcd, i + 1, data.Substring(i * 2, 2)));
             }
         }
 
@@ -60,7 +61,7 @@ public static class PcomClockDecoder
             && day >= 1 && day <= DateTime.DaysInMonth(year, month);
         if (!valid)
         {
-            throw new PcomProtocolException(PcomProtocolErrorKind.BadData, $"Odpowiedź zegara '{data}' zawiera wartości poza zakresem.");
+            throw new PcomProtocolException(PcomProtocolErrorKind.BadData, TextFormat.Format(CoreText.Clock_OutOfRange, data));
         }
 
         var timestamp = new DateTime(year, month, day, hour, minute, second, DateTimeKind.Unspecified);

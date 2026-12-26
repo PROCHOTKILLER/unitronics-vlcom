@@ -2,6 +2,7 @@ using System.Globalization;
 using System.IO.Ports;
 using Microsoft.Extensions.Configuration;
 using Vlcom.Core.Reporting;
+using Vlcom.Core.Resources;
 
 namespace Vlcom.Core.Configuration;
 
@@ -29,7 +30,7 @@ public static class VlcomOptionsReader
             TargetOptions target = ReadTarget(section);
             if (!names.Add(target.Name))
             {
-                throw Invalid($"Targets:{section.Key}:Name", $"Nazwa celu '{target.Name}' występuje więcej niż raz.");
+                throw Invalid($"Targets:{section.Key}:Name", TextFormat.Format(CoreText.Config_DuplicateName, target.Name));
             }
 
             options.Targets.Add(target);
@@ -41,13 +42,13 @@ public static class VlcomOptionsReader
     private static TargetOptions ReadTarget(IConfigurationSection section)
     {
         string prefix = $"Targets:{section.Key}";
-        string name = NullIfEmpty(section["Name"]) ?? throw Invalid($"{prefix}:Name", "Brak nazwy celu.");
+        string name = NullIfEmpty(section["Name"]) ?? throw Invalid($"{prefix}:Name", CoreText.Config_MissingName);
 
         string transport = NullIfEmpty(section["Transport"]) ?? "tcp";
         if (!string.Equals(transport, "tcp", StringComparison.OrdinalIgnoreCase)
             && !string.Equals(transport, "serial", StringComparison.OrdinalIgnoreCase))
         {
-            throw Invalid($"{prefix}:Transport", $"Nieznany transport '{transport}'. Dozwolone: tcp, serial.");
+            throw Invalid($"{prefix}:Transport", TextFormat.Format(CoreText.Config_UnknownTransport, transport));
         }
 
         bool isTcp = string.Equals(transport, "tcp", StringComparison.OrdinalIgnoreCase);
@@ -55,18 +56,18 @@ public static class VlcomOptionsReader
         string? serialPort = NullIfEmpty(section["SerialPort"]);
         if (isTcp && host is null)
         {
-            throw Invalid($"{prefix}:Host", $"Cel '{name}' (tcp) wymaga pola Host.");
+            throw Invalid($"{prefix}:Host", TextFormat.Format(CoreText.Config_TcpNeedsHost, name));
         }
 
         if (!isTcp && serialPort is null)
         {
-            throw Invalid($"{prefix}:SerialPort", $"Cel '{name}' (serial) wymaga pola SerialPort.");
+            throw Invalid($"{prefix}:SerialPort", TextFormat.Format(CoreText.Config_SerialNeedsPort, name));
         }
 
         string parity = NullIfEmpty(section["Parity"]) ?? "None";
         if (!Enum.TryParse(parity, ignoreCase: true, out Parity _))
         {
-            throw Invalid($"{prefix}:Parity", $"Nieznana parzystość '{parity}'. Dozwolone: None, Even, Odd, Mark, Space.");
+            throw Invalid($"{prefix}:Parity", TextFormat.Format(CoreText.Config_UnknownParity, parity));
         }
 
         return new TargetOptions
@@ -98,7 +99,7 @@ public static class VlcomOptionsReader
         {
             throw Invalid(
                 $"{prefix}:{key}",
-                $"Wartość '{text}' musi być liczbą całkowitą z zakresu {min.ToString(CultureInfo.InvariantCulture)}-{max.ToString(CultureInfo.InvariantCulture)}.");
+                TextFormat.Format(CoreText.Config_IntRange, text, min, max));
         }
 
         return value;
@@ -114,11 +115,11 @@ public static class VlcomOptionsReader
 
         return bool.TryParse(text, out bool value)
             ? value
-            : throw Invalid($"{prefix}:{key}", $"Wartość '{text}' musi być true albo false.");
+            : throw Invalid($"{prefix}:{key}", TextFormat.Format(CoreText.Config_BoolValue, text));
     }
 
     private static string? NullIfEmpty(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 
     private static VlcomConfigurationException Invalid(string key, string message) =>
-        new(ToolIssueCodes.ConfigInvalid, $"Konfiguracja, klucz '{key}': {message}");
+        new(ToolIssueCodes.ConfigInvalid, TextFormat.Format(CoreText.Config_KeyPrefix, key, message));
 }

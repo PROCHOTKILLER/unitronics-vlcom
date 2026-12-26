@@ -1,26 +1,26 @@
-# Kodeks postępowania
+# Code of conduct
 
-## Nasze zobowiązanie
+## Our pledge
 
-Chcemy, aby udział w projekcie był wolny od nękania, niezależnie od wieku, pochodzenia, płci, tożsamości, niepełnosprawności, wyglądu, doświadczenia, narodowości, poglądów czy wyznania.
+We want participation in the project to be free of harassment, regardless of age, background, gender, identity, disability, appearance, experience, nationality, views or religion.
 
-## Oczekiwane zachowania
+## Expected behavior
 
-- Uprzejmość i konkretna, merytoryczna krytyka.
-- Szacunek dla odmiennych opinii i poziomu doświadczenia.
-- Przyjmowanie uwag z otwartością i skupienie na tym, co najlepsze dla projektu.
+- Courtesy and concrete, constructive criticism.
+- Respect for differing opinions and levels of experience.
+- Accepting feedback openly and focusing on what is best for the project.
 
-## Niedopuszczalne zachowania
+## Unacceptable behavior
 
-- Obelgi, wyzwiska, osobiste ataki i dyskryminujące komentarze.
-- Nękanie publiczne lub prywatne.
-- Publikowanie cudzych danych osobowych lub danych instalacji bez zgody.
-- Inne zachowania, które w rozsądnej ocenie uznano by za nieodpowiednie w środowisku zawodowym.
+- Insults, name-calling, personal attacks and discriminatory comments.
+- Public or private harassment.
+- Publishing other people's personal data or installation data without consent.
+- Other conduct that would reasonably be considered inappropriate in a professional setting.
 
-## Egzekwowanie
+## Enforcement
 
-Opiekunowie projektu mogą usuwać komentarze, commity i zgłoszenia niezgodne z kodeksem oraz czasowo lub trwale blokować autorów naruszeń. Naruszenia zgłaszaj prywatnie opiekunom repozytorium (zakładka Security w GitHub lub kontakt wskazany w profilu organizacji wiking.tech).
+Project maintainers may remove comments, commits and issues that do not comply with this code, and may temporarily or permanently ban the authors of violations. Report violations privately to the repository maintainers (the Security tab on GitHub or the contact given in the wiking.tech organization profile).
 
-## Zakres
+## Scope
 
-Kodeks obowiązuje we wszystkich przestrzeniach projektu: issue, pull requesty, dyskusje i komentarze.
+This code applies in all project spaces: issues, pull requests, discussions and comments.

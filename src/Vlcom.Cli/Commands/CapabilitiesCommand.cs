@@ -1,6 +1,8 @@
 using System.Globalization;
 using System.Text.Json.Nodes;
+using Vlcom.Cli.Resources;
 using Vlcom.Core.Ascii;
+using Vlcom.Core.Localization;
 using Vlcom.Core.Operands;
 using Vlcom.Core.Reporting;
 
@@ -17,24 +19,26 @@ internal static class CapabilitiesCommand
 
     // [ARCHITECTURE AND ADR] The "unverified" status applies to commands outside the manufacturer's documentation (ID, CC*, UG/US) and to those
     // whose encoding has not been confirmed on a controller; changing the status requires an entry in the project changelog.
-    private static readonly CommandInfo[] Commands =
+    // [INTENT AND RATIONALE] Built on every call (not a static field) because the notes are resolved from the UI language,
+    // which is applied only after the process has started. Names, statuses and stages are language-independent codes.
+    private static CommandInfo[] BuildCommands() =>
     [
-        new("capabilities", Implemented, "E0", "Lista poleceń i operandów; bez połączenia."),
-        new("targets", Implemented, "E0", "Cele z konfiguracji; bez połączenia."),
-        new("id", Unverified, "E0", "Polecenie ID spoza dokumentacji producenta; tablica modeli niepełna."),
-        new("read", Implemented, "E0", "Odczyt operandów PCOM ASCII; długie zakresy dzielone na zapytania."),
-        new("clock", Implemented, "E0", "Odczyt zegara RC; kodowanie BCD potwierdzone na sterowniku Vision."),
-        new("watch", Planned, "E1", "Cykliczny odczyt (CSV/JSONL)."),
-        new("write", Planned, "E2", "Zapis operandów z polityką bezpieczeństwa i dziennikiem audytowym."),
-        new("clock set", Planned, "E2", "Zapis zegara."),
-        new("run", Planned, "E2", "Sterowanie RUN (CCR, niepotwierdzone)."),
-        new("stop", Planned, "E2", "Sterowanie STOP (CCS, niepotwierdzone)."),
-        new("reset", Planned, "E2", "Sterowanie RESET (CCE, niepotwierdzone)."),
-        new("init", Planned, "E2", "Inicjalizacja (CCI, niepotwierdzone); wymaga potwierdzenia nazwą celu."),
-        new("dt read", Planned, "E3", "Odczyt Data Tables."),
-        new("dt write", Planned, "E3", "Zapis Data Tables."),
-        new("sd list", Planned, "E5", "Lista plików karty SD (protokół niepubliczny)."),
-        new("sd get", Planned, "E5", "Pobranie pliku z karty SD (protokół niepubliczny)."),
+        new("capabilities", Implemented, "E0", CliText.Cap_Note_Capabilities),
+        new("targets", Implemented, "E0", CliText.Cap_Note_Targets),
+        new("id", Unverified, "E0", CliText.Cap_Note_Id),
+        new("read", Implemented, "E0", CliText.Cap_Note_Read),
+        new("clock", Implemented, "E0", CliText.Cap_Note_Clock),
+        new("watch", Planned, "E1", CliText.Cap_Note_Watch),
+        new("write", Planned, "E2", CliText.Cap_Note_Write),
+        new("clock set", Planned, "E2", CliText.Cap_Note_ClockSet),
+        new("run", Planned, "E2", CliText.Cap_Note_Run),
+        new("stop", Planned, "E2", CliText.Cap_Note_Stop),
+        new("reset", Planned, "E2", CliText.Cap_Note_Reset),
+        new("init", Planned, "E2", CliText.Cap_Note_Init),
+        new("dt read", Planned, "E3", CliText.Cap_Note_DtRead),
+        new("dt write", Planned, "E3", CliText.Cap_Note_DtWrite),
+        new("sd list", Planned, "E5", CliText.Cap_Note_SdList),
+        new("sd get", Planned, "E5", CliText.Cap_Note_SdGet),
     ];
 
     /// <summary>Builds the command result.</summary>
@@ -44,9 +48,10 @@ internal static class CapabilitiesCommand
         ArgumentNullException.ThrowIfNull(context);
 
         var result = new ToolResult("capabilities");
+        CommandInfo[] allCommands = BuildCommands();
 
         var commands = new JsonArray();
-        foreach (CommandInfo command in Commands)
+        foreach (CommandInfo command in allCommands)
         {
             commands.Add(new JsonObject
             {
@@ -75,6 +80,7 @@ internal static class CapabilitiesCommand
                 ["asciiReadCode"] = info.AsciiReadCode,
                 ["binaryTypeCode"] = info.BinaryTypeCode,
                 ["safetyClass"] = info.SafetyClass.ToString(),
+                ["description"] = info.Description,
                 ["asciiRead"] = Implemented,
                 ["binaryRead"] = Planned,
                 ["write"] = Planned,
@@ -97,11 +103,18 @@ internal static class CapabilitiesCommand
             ["maxDWordsPerRequest"] = ReadLimits.MaxDWordsPerRequest,
         };
 
+        var languages = new JsonArray();
+        foreach (string code in UiLanguage.Supported)
+        {
+            languages.Add(code);
+        }
+
         result.Data = new JsonObject
         {
             ["tool"] = ToolResult.ToolName,
             ["version"] = ToolVersion.Current,
             ["schemaVersion"] = ToolResult.SchemaVersion,
+            ["languages"] = languages,
             ["commands"] = commands,
             ["operands"] = operands,
             ["exitCodes"] = exitCodes,
@@ -109,23 +122,23 @@ internal static class CapabilitiesCommand
         };
 
         result.Summary["version"] = ToolVersion.Current;
-        result.Summary["commands"] = Commands.Length;
+        result.Summary["commands"] = allCommands.Length;
         result.Summary["operands"] = OperandCatalog.All.Count;
 
         result.Messages.Add($"vlcom {ToolVersion.Current} (schemaVersion {ToolResult.SchemaVersion.ToString(CultureInfo.InvariantCulture)})");
         result.Messages.Add(string.Empty);
-        result.Messages.Add("Polecenia:");
+        result.Messages.Add(CliText.Cap_CommandsHeading);
         foreach (string line in CommandSupport.FormatTable(
-            ["Polecenie", "Status", "Etap", "Uwagi"],
-            Commands.Select(command => new[] { command.Name, command.Status, command.Stage, command.Note }).ToList()))
+            [CliText.Cap_Col_Command, CliText.Cap_Col_Status, CliText.Cap_Col_Stage, CliText.Cap_Col_Notes],
+            allCommands.Select(command => new[] { command.Name, command.Status, command.Stage, command.Note }).ToList()))
         {
             result.Messages.Add("  " + line);
         }
 
         result.Messages.Add(string.Empty);
-        result.Messages.Add("Operandy (odczyt ASCII: implemented; odczyt binarny E1 i zapis E2: planned):");
+        result.Messages.Add(CliText.Cap_OperandsHeading);
         foreach (string line in CommandSupport.FormatTable(
-            ["Operand", "Bity", "Kod ASCII", "Kod #77", "Klasa"],
+            [CliText.Cap_Col_Operand, CliText.Cap_Col_Bits, CliText.Cap_Col_AsciiCode, CliText.Cap_Col_BinaryCode, CliText.Cap_Col_Class],
             OperandCatalog.All.Select(info => new[]
             {
                 info.Mnemonic,

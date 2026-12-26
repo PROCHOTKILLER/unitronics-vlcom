@@ -1,19 +1,19 @@
-# Polityka bezpieczeństwa
+# Security policy
 
-## Zgłaszanie podatności
+## Reporting vulnerabilities
 
-Nie zgłaszaj podatności w publicznym issue. Użyj prywatnego zgłoszenia w GitHub (Security > Report a vulnerability). Jeśli ta opcja jest niedostępna, otwórz issue z samym stwierdzeniem, że masz zgłoszenie dotyczące bezpieczeństwa, bez szczegółów technicznych; opiekun skontaktuje się z Tobą prywatnie.
+Do not report vulnerabilities in a public issue. Use GitHub's private reporting (Security > Report a vulnerability). If that option is unavailable, open an issue that only states you have a security report, without technical details; the maintainer will contact you privately.
 
-W zgłoszeniu podaj: wersję `vlcom`, opis problemu, kroki odtworzenia i wpływ. Odpowiedź potwierdzająca powinna nastąpić w ciągu 7 dni.
+In the report include: the `vlcom` version, a description of the problem, steps to reproduce and the impact. A confirmation reply should follow within 7 days.
 
-## Wspierane wersje
+## Supported versions
 
-Wersje rozwojowe (`0.x`, alpha/beta): poprawki trafiają do najnowszej wersji z gałęzi `test` i `main`.
+Development versions (`0.x`, alpha/beta): fixes go to the latest version from the `test` and `main` branches.
 
-## Zasady projektu
+## Project rules
 
-- Narzędzie komunikuje się ze sterownikami przemysłowymi. Domyślnie wykonuje wyłącznie odczyty.
-- Zapis i sterowanie wymagają jawnych flag oraz zgody w konfiguracji celu; cel ad hoc nigdy nie zapisuje.
-- Nie przechowujemy haseł, kluczy ani tokenów w kodzie ani w repozytorium. Konfiguracja lokalna (`appsettings.Local.json`) jest wyłączona z repozytorium.
-- Protokół PCOM nie ma uwierzytelniania ani szyfrowania. Nie wystawiaj portu 20256 do internetu; używaj odseparowanej sieci przemysłowej lub tunelu VPN.
-- Nie dołączaj do zgłoszeń ani issue adresów IP, nazw hostów, numerów seryjnych ani zrzutów z prawdziwych instalacji.
+- The tool communicates with industrial controllers. By default it performs reads only.
+- Writing and control require explicit flags and permission in the target configuration; an ad hoc target never writes.
+- We do not store passwords, keys or tokens in code or in the repository. The local configuration (`appsettings.Local.json`) is excluded from the repository.
+- The PCOM protocol has no authentication or encryption. Do not expose port 20256 to the internet; use an isolated industrial network or a VPN tunnel.
+- Do not attach IP addresses, host names, serial numbers or captures from real installations to reports or issues.

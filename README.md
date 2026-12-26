@@ -1,27 +1,27 @@
 # vlcom
 
-`vlcom` to narzędzie wiersza poleceń (.NET 10, C#) do komunikacji PCOM ze sterownikami Unitronics Vision i Samba. Jest przeznaczone zarówno dla ludzi, jak i dla agentów AI: każde polecenie ma stabilną kopertę JSON (`--json`), stałe kody problemów i stałe kody wyjścia.
+`vlcom` is a command-line tool (.NET 10, C#) for PCOM communication with Unitronics Vision and Samba controllers. It is meant for both humans and AI agents: every command has a stable JSON envelope (`--json`), stable issue codes and stable exit codes.
 
-> Status: **etap E0 (wersja 0.1.0-beta.1)** - szkielet i odczyt. Zapis, sterowanie (RUN/STOP/RESET/INIT), Data Tables i karta SD są zaplanowane na kolejne etapy i nie są jeszcze dostępne.
+> Status: **stage E0 (version 0.1.0-beta.2)** - skeleton and read access. Writing, control (RUN/STOP/RESET/INIT), Data Tables and the SD card are planned for later stages and are not available yet.
 
-## Etap E0: polecenia
+## Stage E0: commands
 
-| Polecenie | Status | Opis |
+| Command | Status | Description |
 | :--- | :--- | :--- |
-| `capabilities` | implemented | Lista poleceń i operandów z ich statusem (bez połączenia). |
-| `targets` | implemented | Cele z konfiguracji i ich uprawnienia (bez połączenia). |
-| `id` | unverified | Identyfikacja sterownika. Polecenie `ID` nie występuje w dokumentacji producenta. |
-| `read` | implemented | Odczyt operandów PCOM ASCII (MB, MI, ML, MF, DW, SB, SI, SL, SDW, I, O, T, C). |
-| `clock` | implemented | Odczyt zegara (RC); pola BCD, kodowanie potwierdzone na sterowniku Vision. |
+| `capabilities` | implemented | List of commands and operands with their status (no connection). |
+| `targets` | implemented | Targets from the configuration and their permissions (no connection). |
+| `id` | unverified | Controller identification. The `ID` command does not appear in the manufacturer's documentation. |
+| `read` | implemented | PCOM ASCII operand read (MB, MI, ML, MF, DW, SB, SI, SL, SDW, I, O, T, C). |
+| `clock` | implemented | Clock read (RC); BCD fields, encoding confirmed on a Vision controller. |
 
-Status `unverified` oznacza polecenie spoza dokumentacji producenta albo kodowanie niepotwierdzone na sprzęcie. Takie wyniki niosą ostrzeżenie w kopercie JSON.
+Status `unverified` means a command outside the manufacturer's documentation or an encoding not confirmed on hardware. Such results carry a warning in the JSON envelope.
 
-## Wymagania
+## Requirements
 
-- .NET SDK 10 (do budowania). Paczka portable `win-x64` jest samodzielna i nie wymaga zainstalowanego .NET.
-- Sterownik Unitronics z włączonym PCOM po TCP (domyślnie port 20256) albo po porcie szeregowym.
+- .NET SDK 10 (to build). The `win-x64` portable package is self-contained and does not require an installed .NET.
+- A Unitronics controller with PCOM enabled over TCP (default port 20256) or over a serial port.
 
-## Użycie
+## Usage
 
 ```powershell
 vlcom capabilities --json
@@ -33,13 +33,13 @@ vlcom read MI0 --host 127.0.0.1 --dry-run
 vlcom clock --target sim --trace
 ```
 
-Adresy operandów: `MI10`, `MI 10`, `MI10..19` (zakres), `MI10:10` (liczność), `T5.Current`, `C3.Preset`. Długie zakresy są dzielone na kolejne zapytania.
+Operand addresses: `MI10`, `MI 10`, `MI10..19` (range), `MI10:10` (count), `T5.Current`, `C3.Preset`. Long ranges are split into consecutive requests.
 
-### Wybór celu
+### Target selection
 
-Dokładnie jedna z opcji: `--target <nazwa>` (z konfiguracji), `--host <adres> [--port N]` (ad hoc TCP) albo `--serial <port> [--baud N]` (ad hoc szeregowo). Dodatkowo `--unit <n>` i `--timeout <ms>`.
+Exactly one of: `--target <name>` (from the configuration), `--host <address> [--port N]` (ad hoc TCP) or `--serial <port> [--baud N]` (ad hoc serial). Additionally `--unit <n>` and `--timeout <ms>`.
 
-Cele definiuje się w `appsettings.Local.json` (poza repozytorium) albo zmiennymi środowiskowymi z prefiksem `VLCOM__`:
+Targets are defined in `appsettings.Local.json` (outside the repository) or in environment variables with the `VLCOM__` prefix:
 
 ```json
 {
@@ -49,37 +49,48 @@ Cele definiuje się w `appsettings.Local.json` (poza repozytorium) albo zmiennym
 }
 ```
 
-Kolejność źródeł: `appsettings.json`, `appsettings.Local.json`, zmienne `VLCOM__Targets__0__Host` itd. (późniejsze nadpisują wcześniejsze).
+Source order: `appsettings.json`, `appsettings.Local.json`, variables such as `VLCOM__Targets__0__Host` (later sources override earlier ones).
 
-### Opcje globalne
+### Global options
 
-`--json` (koperta JSON na stdout), `--dry-run` (pokaż ramki bez wysyłania), `--trace` (ramki TX/RX na stderr), `-h`/`--help`.
+`--json` (JSON envelope on stdout), `--dry-run` (show the frames without sending them), `--trace` (TX/RX frames on stderr), `--lang <en|de|pl>` (output language), `-h`/`--help`.
 
-### Kody wyjścia
+### Language
 
-| Kod | Znaczenie |
+The tool speaks English, German and Polish (`en`, `de`, `pl`). The language is chosen in this order:
+
+1. the `--lang <en|de|pl>` option (an unsupported code is a usage error, exit code 1);
+2. the `VLCOM_LANG` environment variable (an unsupported value is ignored);
+3. the system UI language (`de-DE` and `de-AT` give German, `pl-PL` gives Polish);
+4. English otherwise.
+
+Only human-readable text is translated: help, messages, table headings and the notes in `capabilities`. Command names, option names, issue codes, exit codes and JSON property names are never translated. The JSON envelope carries the chosen language in the additive `language` field (`schemaVersion` stays 1), and `capabilities` lists the supported codes in `data.languages`. Agents should rely on codes and property names, not on message text.
+
+### Exit codes
+
+| Code | Meaning |
 | :--- | :--- |
-| 0 | Sukces |
-| 1 | Błędne użycie lub konfiguracja |
-| 2 | Błąd komunikacji (limit czasu, połączenie, port) |
-| 3 | Błąd protokołu lub sterownika (suma kontrolna, zły UnitID, ramka błędu) |
-| 4 | Operacja zablokowana przez politykę bezpieczeństwa |
+| 0 | Success |
+| 1 | Invalid usage or configuration |
+| 2 | Communication error (timeout, connection, port) |
+| 3 | Protocol or controller error (checksum, wrong UnitID, error frame) |
+| 4 | Operation blocked by the safety policy |
 
-## Model bezpieczeństwa
+## Security model
 
-- Odczyt jest zawsze dozwolony. W etapie E0 narzędzie **nie wysyła żadnych zapisów ani poleceń sterujących**.
-- Zapis (od E2) będzie wymagał flagi `--allow-write` **oraz** celu z konfiguracji z `AllowWrite: true`.
-- Sterowanie (RUN/STOP/RESET, wyjścia, operandy systemowe) będzie wymagało dodatkowo `--allow-control` i `AllowControl: true`.
-- Inicjalizacja (`init`) będzie wymagała `--confirm-init <nazwa-celu>`.
-- Cel ad hoc (`--host`, `--serial`) **nigdy** nie dopuszcza zapisu ani sterowania.
-- Zapisy nie są ponawiane; ponawiane są wyłącznie odczyty (idempotentne).
-- Polityka (`SafetyPolicy`) istnieje i jest testowana, ale w E0 nie jest jeszcze podpięta do poleceń, bo nie ma poleceń zapisu.
+- Reading is always allowed. In stage E0 the tool **sends no writes and no control commands**.
+- Writing (from E2) will require the `--allow-write` flag **and** a configured target with `AllowWrite: true`.
+- Control (RUN/STOP/RESET, outputs, system operands) will additionally require `--allow-control` and `AllowControl: true`.
+- Initialization (`init`) will require `--confirm-init <target-name>`.
+- An ad hoc target (`--host`, `--serial`) **never** allows writing or control.
+- Writes are not retried; only reads (idempotent) are retried.
+- The policy (`SafetyPolicy`) exists and is tested, but in E0 it is not yet wired to any command because there are no write commands.
 
-Narzędzie nie przechowuje haseł ani tokenów. Nie wpisuj adresów produkcyjnych do plików w repozytorium; używaj `appsettings.Local.json` (jest w `.gitignore`).
+The tool stores no passwords or tokens. Do not put production addresses into repository files; use `appsettings.Local.json` (it is in `.gitignore`).
 
-## Budowanie i testy
+## Build and tests
 
-Polecenia uruchamiaj w katalogu głównym repozytorium (jedyny plik `.slnx` jest wybierany automatycznie).
+Run the commands in the repository root (the single `.slnx` file is picked up automatically).
 
 ```powershell
 dotnet build -c Release
@@ -87,28 +98,28 @@ dotnet test -c Release
 dotnet publish src/Vlcom.Cli/Vlcom.Cli.csproj -p:PublishProfile=Portable-win-x64
 ```
 
-Wynik publikacji: `publish/vlcom-win-x64-portable/vlcom.exe`. Testy end-to-end używają serwera TCP działającego w procesie testowym na `127.0.0.1`; nie łączą się z żadnym sterownikiem.
+Publish output: `publish/vlcom-win-x64-portable/vlcom.exe`. The end-to-end tests use a TCP server running inside the test process on `127.0.0.1`; they do not connect to any controller.
 
-## Gałęzie
+## Branches
 
-| Gałąź | Przeznaczenie |
+| Branch | Purpose |
 | :--- | :--- |
-| `test` | Bieżąca praca i wydania testowe (beta). Tutaj trafiają zmiany i pull requesty. |
-| `main` | Wydania stabilne, po akceptacji z `test`. |
+| `test` | Current work and test (beta) releases. Changes and pull requests go here. |
+| `main` | Stable releases, after acceptance from `test`. |
 
-## Struktura
+## Structure
 
-- `src/Vlcom.Core` - biblioteka: kodek PCOM ASCII, transporty (TCP, szeregowy), operandy, konfiguracja, polityka bezpieczeństwa, koperta wyniku.
-- `src/Vlcom.Cli` - plik wykonywalny `vlcom`.
-- `tests/Vlcom.Tests` - testy jednostkowe i end-to-end.
+- `src/Vlcom.Core` - library: PCOM ASCII codec, transports (TCP, serial), operands, configuration, safety policy, result envelope.
+- `src/Vlcom.Cli` - the `vlcom` executable.
+- `tests/Vlcom.Tests` - unit and end-to-end tests.
 
-## Znane niepewności (do potwierdzenia na sprzęcie)
+## Known uncertainties (to be confirmed on hardware)
 
-- Zamiana słów 16-bitowych dotyczy w tablicy operandów tylko MF; dla ML/DW/SL/SDW trzeba to potwierdzić pomiarem.
-- Suma kontrolna odpowiedzi jest liczona bez `/A` (dokumentacja liczy sumę bez znacznika początku ramki); dokumentacja nie podaje przykładu odpowiedzi z wartością sumy, więc potwierdza to dopiero pierwszy odczyt ze sterownika.
-- Format ramki błędu `/E...` (dokumentacja go nie opisuje).
-- Tablica modeli dla polecenia `id` jest niepełna; nieznany model daje wyłącznie dane surowe.
+- The 16-bit word swap applies only to MF in the operand table; for ML/DW/SL/SDW it must be confirmed by measurement.
+- The response checksum is computed without `/A` (the documentation computes the sum without the start-of-frame marker); the documentation gives no example response with a checksum value, so only the first read from a controller will confirm it.
+- The format of the `/E...` error frame (the documentation does not describe it).
+- The model table for the `id` command is incomplete; an unknown model yields raw data only.
 
-## Licencja
+## License
 
-MIT, szczegóły w pliku `LICENSE`.
+MIT, see the `LICENSE` file.

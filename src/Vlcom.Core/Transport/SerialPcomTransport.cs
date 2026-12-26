@@ -2,6 +2,7 @@ using System.Globalization;
 using System.IO.Ports;
 using System.Text;
 using Vlcom.Core.Ascii;
+using Vlcom.Core.Resources;
 
 namespace Vlcom.Core.Transport;
 
@@ -73,7 +74,7 @@ public sealed class SerialPcomTransport : IPcomTransport
 
     /// <inheritdoc/>
     public Task<byte[]> SendBinaryAsync(ReadOnlyMemory<byte> payload, bool isIdempotent, CancellationToken cancellationToken) =>
-        throw new NotSupportedException("Ramki binarne po porcie szeregowym nie są obsługiwane w etapie E0.");
+        throw new NotSupportedException(CoreText.Transport_SerialBinaryUnsupported);
 
     /// <inheritdoc/>
     public void Dispose()
@@ -106,7 +107,7 @@ public sealed class SerialPcomTransport : IPcomTransport
                 .WaitAsync(cancellationToken).ConfigureAwait(false);
             if (read == 0)
             {
-                throw new IOException("Port szeregowy zwrócił koniec strumienia.");
+                throw new IOException(CoreText.Transport_SerialEndOfStream);
             }
 
             char c = (char)buffer[0];
@@ -123,7 +124,7 @@ public sealed class SerialPcomTransport : IPcomTransport
 
             if (text.Length >= MaxFrameLength)
             {
-                throw new PcomProtocolException(PcomProtocolErrorKind.FrameTooLong, "Ramka szeregowa przekracza dozwoloną długość.");
+                throw new PcomProtocolException(PcomProtocolErrorKind.FrameTooLong, CoreText.Protocol_SerialFrameTooLong);
             }
 
             text.Append(c);
@@ -148,14 +149,17 @@ public sealed class SerialPcomTransport : IPcomTransport
             ClosePort();
             throw new PcomCommunicationException(
                 PcomCommunicationFailure.Timeout,
-                $"Upłynął limit czasu {_options.Timeout.TotalMilliseconds.ToString("F0", CultureInfo.InvariantCulture)} ms ({_settings.PortName}).");
+                TextFormat.Format(
+                    CoreText.Transport_Timeout,
+                    _options.Timeout.TotalMilliseconds.ToString("F0", CultureInfo.InvariantCulture),
+                    _settings.PortName));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or ArgumentException or TimeoutException)
         {
             ClosePort();
             throw new PcomCommunicationException(
                 PcomCommunicationFailure.Error,
-                $"Błąd portu szeregowego {_settings.PortName}: {ex.Message}",
+                TextFormat.Format(CoreText.Transport_SerialError, _settings.PortName, ex.Message),
                 ex);
         }
         catch (PcomProtocolException)

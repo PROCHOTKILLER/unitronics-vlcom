@@ -1,5 +1,6 @@
 using System.Globalization;
 using Vlcom.Core.Operands;
+using Vlcom.Core.Resources;
 using Vlcom.Core.Transport;
 
 namespace Vlcom.Core.Ascii;
@@ -121,7 +122,7 @@ public sealed class PcomAsciiClient
         if (info.Width != expectedWidth)
         {
             throw new ArgumentException(
-                $"Typ {info.Mnemonic} ma szerokość {info.Width}, a metoda obsługuje {expectedWidth}.",
+                string.Format(CultureInfo.InvariantCulture, CoreText.Client_WidthMismatch, info.Mnemonic, info.Width, expectedWidth),
                 nameof(type));
         }
 
