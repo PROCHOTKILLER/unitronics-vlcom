@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Text.Json.Nodes;
 using Vlcom.Core.Ascii;
 using Vlcom.Core.Configuration;
@@ -75,8 +74,7 @@ internal static class IdCommand
             foreach (PcomFirmwareEntry entry in identity.Firmware)
             {
                 string name = entry.TypeName ?? entry.TypeCode;
-                result.Messages.Add(string.Create(
-                    CultureInfo.InvariantCulture,
+                result.Messages.Add(FormattableString.Invariant(
                     $"Firmware {name}: {entry.Major}.{entry.Minor}.{entry.Build}"));
             }
         }
