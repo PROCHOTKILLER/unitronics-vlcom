@@ -12,8 +12,9 @@ namespace Vlcom.Tests;
 /// </remarks>
 public sealed partial class ResourceParityTests
 {
-    [GeneratedRegex(@"\{(\d+)")]
-    private static partial Regex PlaceholderPattern();
+    private static readonly Regex PlaceholderRegex = new(@"\{(\d+)");
+
+    private static Regex PlaceholderPattern() => PlaceholderRegex;
 
     [Theory]
     [InlineData("src/Vlcom.Core/Resources/CoreText", "de")]
@@ -56,6 +57,7 @@ public sealed partial class ResourceParityTests
 
     private static int[] Placeholders(string value) =>
         [.. PlaceholderPattern().Matches(value)
+            .Cast<Match>()
             .Select(match => int.Parse(match.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture))
             .Distinct()
             .Order()];

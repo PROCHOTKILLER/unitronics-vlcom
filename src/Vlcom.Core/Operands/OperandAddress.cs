@@ -27,13 +27,14 @@ public sealed class OperandAddressException : Exception
 /// <summary>Operand address grammar.</summary>
 internal static partial class OperandAddressGrammar
 {
+    private static readonly Regex AddressRegex = new(
+        @"^\s*(?<prefix>[A-Za-z]+)\s*(?<start>[0-9]+)(?:\s*\.\.\s*(?<end>[0-9]+)|\s*:\s*(?<count>[0-9]+))?(?:\.(?<suffix>[A-Za-z]+))?\s*$",
+        RegexOptions.CultureInvariant);
+
     /// <summary>
     /// Prefix, start number, optionally a range <c>..end</c> or a count <c>:how-many</c>, optionally the <c>.Current</c> suffix.
     /// </summary>
-    [GeneratedRegex(
-        @"^\s*(?<prefix>[A-Za-z]+)\s*(?<start>[0-9]+)(?:\s*\.\.\s*(?<end>[0-9]+)|\s*:\s*(?<count>[0-9]+))?(?:\.(?<suffix>[A-Za-z]+))?\s*$",
-        RegexOptions.CultureInvariant)]
-    internal static partial Regex Address();
+    internal static Regex Address() => AddressRegex;
 }
 
 /// <summary>Address of a single operand or of a contiguous range of operands of the same type.</summary>

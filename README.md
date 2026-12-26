@@ -1,6 +1,8 @@
 # vlcom
 
-`vlcom` is a command-line tool (.NET 10, C#) for PCOM communication with Unitronics Vision and Samba controllers. It is meant for both humans and AI agents: every command has a stable JSON envelope (`--json`), stable issue codes and stable exit codes.
+`vlcom` is a command-line tool (C#) for PCOM communication with Unitronics Vision and Samba controllers. It is meant for both humans and AI agents: every command has a stable JSON envelope (`--json`), stable issue codes and stable exit codes.
+
+> **This is the compatibility branch for Windows 7 SP1 and 8.1.** It builds the same program for **.NET Framework 4.8**, because .NET 10 does not support these systems. On Windows 10 and 11 use the regular version from the [`main`](../../tree/main) branch.
 
 > Status: **stage E0 (version 0.1.0-beta.1)** - skeleton and read access. Writing, control (RUN/STOP/RESET/INIT), Data Tables and the SD card are planned for later stages and are not available yet.
 
@@ -18,8 +20,14 @@ Status `unverified` means a command outside the manufacturer's documentation or 
 
 ## Requirements
 
-- .NET SDK 10 (to build). The `win-x64` portable package is self-contained and does not require an installed .NET.
+- **Windows 7 SP1, 8.1, 10 or 11**, 32-bit or 64-bit. Windows 7 without Service Pack 1 and Windows 8.0 are not supported, because .NET Framework 4.8 cannot be installed on them.
+- **[.NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48)**. Windows 10 from version 1903 and Windows 11 already contain it. Windows 7 SP1 needs the updates KB4490628 and then KB4474419 first, because the newer packages are signed with SHA-2 only. Do not use .NET Framework 4.8.1: it does not support Windows 7 and 8.1.
 - A Unitronics controller with PCOM enabled over TCP (default port 20256) or over a serial port.
+- To build: the .NET 10 SDK (only as a build tool) on Windows 10 or 11.
+
+Microsoft no longer supports Windows 7 and 8.1. Keep such a computer away from the internet.
+
+> **Status of the tests:** the unit and end-to-end tests run on a current Windows with .NET Framework. The program has not been tested on Windows 7 and 8.1 yet.
 
 ## Usage
 
@@ -95,10 +103,12 @@ Run the commands in the repository root (the single `.slnx` file is picked up au
 ```powershell
 dotnet build -c Release
 dotnet test -c Release
-dotnet publish src/Vlcom.Cli/Vlcom.Cli.csproj -p:PublishProfile=Portable-win-x64
+dotnet publish src/Vlcom.Cli/Vlcom.Cli.csproj -c Release -o publish/vlcom-net48
 ```
 
-Publish output: `publish/vlcom-win-x64-portable/vlcom.exe`. The end-to-end tests use a TCP server running inside the test process on `127.0.0.1`; they do not connect to any controller.
+.NET Framework has no single-file publishing, so the result is a folder. Copy the whole folder: `vlcom.exe` does not start without the libraries next to it. The end-to-end tests use a TCP server running inside the test process on `127.0.0.1`; they do not connect to any controller.
+
+**Security updates:** Windows Update services .NET Framework, but not the .NET libraries shipped in the folder (`System.Text.Json`, `Microsoft.Extensions.*` and others). A fix in one of them needs a new version in `Directory.Packages.props` and a new package.
 
 ## Branches
 
@@ -106,12 +116,14 @@ Publish output: `publish/vlcom-win-x64-portable/vlcom.exe`. The end-to-end tests
 | :--- | :--- |
 | `test` | Current work and test (beta) releases. Changes and pull requests go here. |
 | `main` | Stable releases, after acceptance from `test`. |
+| `compatibility/net48` | The same program for .NET Framework 4.8 (Windows 7 SP1 and 8.1). Changes come from `test` by merge, never the other way round. |
 
 ## Structure
 
 - `src/Vlcom.Core` - library: PCOM ASCII codec, transports (TCP, serial), operands, configuration, safety policy, result envelope.
 - `src/Vlcom.Cli` - the `vlcom` executable.
 - `tests/Vlcom.Tests` - unit and end-to-end tests.
+- `compat` - the few .NET 10 features that neither .NET Framework 4.8 nor the `Polyfill` package has; `Directory.Build.targets` compiles them into every project.
 
 ## Known uncertainties (to be confirmed on hardware)
 
