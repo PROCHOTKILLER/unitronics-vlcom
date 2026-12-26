@@ -22,6 +22,15 @@ internal static class CompatExtensions
             int.Parse(text.ToString(), style, provider);
     }
 
+    extension(string text)
+    {
+        /// <summary>Only the ordinal comparison, which is what <c>Replace(string, string)</c> of .NET Framework does.</summary>
+        public string Replace(string oldValue, string? newValue, StringComparison comparison) =>
+            comparison == StringComparison.Ordinal
+                ? text.Replace(oldValue, newValue)
+                : throw new NotSupportedException(comparison.ToString());
+    }
+
     extension(TcpListener listener)
     {
         /// <summary>Accepts a client; cancelling also stops the listener, because the pending accept cannot be ended otherwise.</summary>
