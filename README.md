@@ -27,7 +27,7 @@ Status `unverified` means a command outside the manufacturer's documentation or 
 
 Microsoft no longer supports Windows 7 and 8.1. Keep such a computer away from the internet.
 
-> **Status of the tests:** the unit and end-to-end tests run on a current Windows with .NET Framework. The program has not been tested on Windows 7 and 8.1 yet.
+> **Status of the tests:** the unit and end-to-end tests run on a current Windows with .NET Framework. A trial run on Windows 7 showed no problems. The program has not been tested on Windows 8.1 yet.
 
 ## Usage
 
