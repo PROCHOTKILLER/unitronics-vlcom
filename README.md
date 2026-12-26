@@ -2,7 +2,7 @@
 
 `vlcom` is a command-line tool (.NET 10, C#) for PCOM communication with Unitronics Vision and Samba controllers. It is meant for both humans and AI agents: every command has a stable JSON envelope (`--json`), stable issue codes and stable exit codes.
 
-> Status: **stage E0 (version 0.1.0-beta.1)** - skeleton and read access. Writing, control (RUN/STOP/RESET/INIT), Data Tables and the SD card are planned for later stages and are not available yet.
+> Status: **stage E0 (version 0.1.0-beta.2)** - skeleton and read access. Writing, control (RUN/STOP/RESET/INIT), Data Tables and the SD card are planned for later stages and are not available yet.
 
 ## Stage E0: commands
 
