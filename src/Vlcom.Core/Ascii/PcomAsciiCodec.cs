@@ -105,7 +105,7 @@ public static class PcomAsciiCodec
         {
             throw new PcomProtocolException(
                 PcomProtocolErrorKind.DeviceError,
-                $"Sterownik zwrócił ramkę błędu (kod {text.AsSpan(4, 2)}); format ramki błędu jest niepotwierdzony na sterowniku.");
+                $"Sterownik zwrócił ramkę błędu (kod {text.Substring(4, 2)}); format ramki błędu jest niepotwierdzony na sterowniku.");
         }
 
         if (text[1] != 'A')
@@ -131,7 +131,7 @@ public static class PcomAsciiCodec
         {
             throw new PcomProtocolException(
                 PcomProtocolErrorKind.UnitIdMismatch,
-                $"UnitID w odpowiedzi ({text.AsSpan(2, 2)}) różni się od oczekiwanego ({expectedUnitId.ToString("X2", CultureInfo.InvariantCulture)}).");
+                $"UnitID w odpowiedzi ({text.Substring(2, 2)}) różni się od oczekiwanego ({expectedUnitId.ToString("X2", CultureInfo.InvariantCulture)}).");
         }
 
         // The response repeats only the first 2 characters of the request code (RNL -> RN).
@@ -141,7 +141,7 @@ public static class PcomAsciiCodec
         {
             throw new PcomProtocolException(
                 PcomProtocolErrorKind.CommandMismatch,
-                $"Kod polecenia w odpowiedzi ({echo}) różni się od oczekiwanego ({expectedEcho}).");
+                $"Kod polecenia w odpowiedzi ({echo.ToString()}) różni się od oczekiwanego ({expectedEcho.ToString()}).");
         }
 
         return text[6..^2];
@@ -238,7 +238,7 @@ public static class PcomAsciiCodec
     {
         if (!uint.TryParse(digits, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out uint value))
         {
-            throw new PcomProtocolException(PcomProtocolErrorKind.BadData, $"Niepoprawne cyfry szesnastkowe '{digits}'.");
+            throw new PcomProtocolException(PcomProtocolErrorKind.BadData, $"Niepoprawne cyfry szesnastkowe '{digits.ToString()}'.");
         }
 
         return value;

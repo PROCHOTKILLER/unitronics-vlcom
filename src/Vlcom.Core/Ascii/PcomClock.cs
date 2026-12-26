@@ -40,7 +40,7 @@ public static class PcomClockDecoder
             {
                 throw new PcomProtocolException(
                     PcomProtocolErrorKind.BadData,
-                    $"Pole zegara {(i + 1).ToString(CultureInfo.InvariantCulture)} ('{data.AsSpan(i * 2, 2)}') nie jest poprawnym zapisem BCD.");
+                    $"Pole zegara {(i + 1).ToString(CultureInfo.InvariantCulture)} ('{data.Substring(i * 2, 2)}') nie jest poprawnym zapisem BCD.");
             }
         }
 
