@@ -4,7 +4,7 @@
 
 > **This is the compatibility branch for Windows 7 SP1 and 8.1.** It builds the same program for **.NET Framework 4.8**, because .NET 10 does not support these systems. On Windows 10 and 11 use the regular version from the [`main`](../../tree/main) branch. Ready-made packages of both are in the same [release](../../releases) under the same version number; the file for this branch is `vlcom-<version>-net48.zip`.
 
-> Status: **stage E0 (version 0.1.0-beta.1)** - skeleton and read access. Writing, control (RUN/STOP/RESET/INIT), Data Tables and the SD card are planned for later stages and are not available yet.
+> Status: **stage E0 (version 0.1.0-beta.2)** - skeleton and read access. Writing, control (RUN/STOP/RESET/INIT), Data Tables and the SD card are planned for later stages and are not available yet.
 
 ## Stage E0: commands
 
