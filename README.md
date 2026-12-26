@@ -2,7 +2,7 @@
 
 `vlcom` is a command-line tool (C#) for PCOM communication with Unitronics Vision and Samba controllers. It is meant for both humans and AI agents: every command has a stable JSON envelope (`--json`), stable issue codes and stable exit codes.
 
-> **This is the compatibility branch for Windows 7 SP1 and 8.1.** It builds the same program for **.NET Framework 4.8**, because .NET 10 does not support these systems. On Windows 10 and 11 use the regular version from the [`main`](../../tree/main) branch.
+> **This is the compatibility branch for Windows 7 SP1 and 8.1.** It builds the same program for **.NET Framework 4.8**, because .NET 10 does not support these systems. On Windows 10 and 11 use the regular version from the [`main`](../../tree/main) branch. Ready-made packages of both are in the same [release](../../releases) under the same version number; the file for this branch is `vlcom-<version>-net48.zip`.
 
 > Status: **stage E0 (version 0.1.0-beta.1)** - skeleton and read access. Writing, control (RUN/STOP/RESET/INIT), Data Tables and the SD card are planned for later stages and are not available yet.
 
@@ -117,6 +117,7 @@ dotnet publish src/Vlcom.Cli/Vlcom.Cli.csproj -c Release -o publish/vlcom-net48
 | `test` | Current work and test (beta) releases. Changes and pull requests go here. |
 | `main` | Stable releases, after acceptance from `test`. |
 | `compatibility/net48` | The same program for .NET Framework 4.8 (Windows 7 SP1 and 8.1). Changes come from `test` by merge, never the other way round. |
+| `compatibility/net48-0.1.0-beta.1` | Sources of the .NET Framework 4.8 file in release `v0.1.0-beta.1`. Not developed further. |
 
 ## Structure
 
